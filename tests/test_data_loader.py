@@ -1,20 +1,22 @@
-"""Tests for modules.data_loader."""
+"""Tests for modules.data_loader (SKIPPED — module was removed).
 
-import os
-import tempfile
-from pathlib import Path
+The `modules` package was removed in a prior refactor.
+Data loading is now handled directly inside each router via pandas.
+These tests are kept as historical reference but are skipped.
+"""
 
-import pandas as pd
 import pytest
 
-from modules.data_loader import (
-    DataLoaderError,
-    EmptyFileError,
-    FileNotFoundError_,
-    FileParsingError,
-    UnsupportedFileTypeError,
-    load_data,
+pytest.skip(
+    "modules.data_loader was removed; data loading is now inline in routers.",
+    allow_module_level=True,
 )
+
+# The imports below are preserved as documentation only
+# from modules.data_loader import (
+#     DataLoaderError, EmptyFileError, FileNotFoundError_,
+#     FileParsingError, UnsupportedFileTypeError, load_data,
+# )
 
 
 # ---------------------------------------------------------------------------

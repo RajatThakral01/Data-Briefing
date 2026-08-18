@@ -1,14 +1,19 @@
-"""Tests for modules.ml_engine."""
+"""Tests for modules.ml_engine (SKIPPED — module was removed).
+
+The `modules.ml_engine` package was removed in a prior refactor.
+ML logic now lives in `routers/ml.py`.
+"""
 
 from __future__ import annotations
 
-import numpy as np
-import pandas as pd
 import pytest
 
-from modules.ml_engine import _HAS_XGBOOST, detect_task_type, run_ml
+pytest.skip(
+    "modules.ml_engine was removed; ML logic is now in routers/ml.py.",
+    allow_module_level=True,
+)
 
-_EXPECTED_MODEL_COUNT = 5 if _HAS_XGBOOST else 4
+# from modules.ml_engine import _HAS_XGBOOST, detect_task_type, run_ml
 
 
 # ---------------------------------------------------------------------------

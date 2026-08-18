@@ -1,7 +1,7 @@
 """
-utils/visualizations.py – Re-export of EDA visualization helpers.
+utils/visualizations.py – Stub kept for import compatibility.
 
-Provides access to the EDA module's plotting functionality.
+The `modules.eda` package was removed in a prior refactor.
+EDA logic now lives directly in `routers/eda.py`.
+This file is intentionally empty; imports from it will raise ImportError.
 """
-
-from modules.eda import run_eda  # noqa: F401
