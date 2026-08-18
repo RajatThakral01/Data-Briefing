@@ -20,14 +20,14 @@ pytest.skip(
 
 # Original imports preserved as documentation:
 # from modules.report_gen import (
-    _build_conclusion_prompt,
-    _build_insights_prompt,
-    _fmt,
-    _render_correlation_heatmap,
-    _render_distribution_chart,
-    _title_case,
-    generate_report,
-)
+#     _build_conclusion_prompt,
+#     _build_insights_prompt,
+#     _fmt,
+#     _render_correlation_heatmap,
+#     _render_distribution_chart,
+#     _title_case,
+#     generate_report,
+# )
 
 
 # ---------------------------------------------------------------------------
