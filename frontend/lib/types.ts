@@ -28,7 +28,7 @@ export interface CleanBeforeAfter {
 export interface CleanAction {
   column: string;
   action: string;
-  reason: string;
+  detail: string;
 }
 
 export interface CleanResponse {
@@ -94,7 +94,6 @@ export interface QueryResponse {
   question: string;
   answer: string;
   code_used: string;
-  context_chunks: string[];
   execution_time_ms: number;
   query_type?: string;
   summary?: string;
@@ -103,19 +102,14 @@ export interface QueryResponse {
 
 export interface LogEntry {
   timestamp: string;
-  module: string;
-  model: string;
-  latency_dt: number;
+  module_name: string;
+  model_used: string;
+  latency_ms: number;
   success: boolean;
-  is_fallback: boolean;
+  fallback_used: boolean;
   prompt_tokens: number;
   completion_tokens: number;
-  total_cost_usd: number;
-  module_name?: string;
-  model_used?: string;
-  latency_ms?: number;
-  cost?: number;
-  fallback_used?: boolean;
+  cost: number;
 }
 
 export interface StatsResponse {

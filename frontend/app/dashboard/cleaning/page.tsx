@@ -188,7 +188,7 @@ export default function CleaningPage() {
                 </span>
                 <div className="flex-1 min-w-0">
                   <p className="text-sm text-[var(--text-primary)] font-medium truncate">{change.action}</p>
-                  <p className="text-xs text-[var(--text-muted)] font-mono mt-0.5">{change.reason}</p>
+                  <p className="text-xs text-[var(--text-muted)] font-mono mt-0.5">{change.detail}</p>
                 </div>
                 <span className="text-xs text-[var(--accent-purple)] font-mono bg-[var(--accent-purple)]/10 px-2 py-1 rounded shrink-0 truncate max-w-[120px]" title={change.column}>
                   {change.column}
