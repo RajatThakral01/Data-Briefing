@@ -25,16 +25,19 @@ Usage:
 
 from __future__ import annotations
 
+import logging
 import os
+import time
+import uuid
 from pathlib import Path
+from typing import Any
+
 from dotenv import load_dotenv
 
 # Force load .env from project root
 load_dotenv(Path(__file__).resolve().parent.parent / ".env", override=True)
 
-import logging
-import os
-from typing import Any
+from utils.llm_logger import log_call
 
 logger = logging.getLogger(__name__)
 
@@ -172,15 +175,7 @@ def get_llm_response(
 
     errors: list[tuple[str, str, str]] = []
 
-    try:
-        import uuid
-        session_id = str(uuid.uuid4())
-    except Exception:
-        session_id = "unknown"
-
-    import time
-    from utils.llm_logger import log_call
-
+    session_id = str(uuid.uuid4())
     start_time = time.time()
 
     for backend, model in chain:
