@@ -1,13 +1,12 @@
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
 from session_store import get_session
-import pandas as pd
-import numpy as np
+import json
 import math
-import time
+import numpy as np
+import pandas as pd
 import re
-import sys
-import os
+import time
 import logging
 from dotenv import load_dotenv
 
@@ -172,7 +171,6 @@ def generate_follow_ups(question: str, answer: str, df_columns: list) -> list[st
             prompt, temperature=0.7, max_tokens=400,
             groq_model=GROQ_MODEL_LARGE, module_name="nl_query_followups"
         )
-        import json, re
         match = re.search(r"\[.*?\]", response, re.DOTALL)
         if match:
             return json.loads(match.group())[:3]
@@ -238,7 +236,8 @@ def run_query(req: QueryRequest):
                 "follow_ups": follow_ups,
             })
         except Exception as e:
-            pass  # fall through to normal code generation
+            logger.warning("Description query LLM call failed, falling through to code generation: %s", e)
+            # fall through to normal code generation
 
     try:
         # First attempt
