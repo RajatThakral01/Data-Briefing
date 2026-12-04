@@ -1,0 +1,45 @@
+# Production on one server: Caddy serves https://$DOMAIN, sending /api/* to the backend and the rest to the
+# frontend. Only ports 80 and 443 are open. Usage: see docs/deploy.md.
+services:
+  backend:
+    build:
+      context: backend
+    env_file: .env
+    environment:
+      - TRUST_PROXY=true
+      - ALLOWED_ORIGINS=https://${DOMAIN:?set DOMAIN in .env}
+    volumes:
+      - app_data:/app/data
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: frontend
+      args:
+        NEXT_PUBLIC_API_URL: ""
+        NEXT_PUBLIC_SITE_URL: https://${DOMAIN}
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+
+  caddy:
+    image: caddy:2-alpine
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      - DOMAIN=${DOMAIN}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - frontend
+    restart: unless-stopped
+
+volumes:
+  app_data:
+  caddy_data:
+  caddy_config:

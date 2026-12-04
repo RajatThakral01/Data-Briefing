@@ -1,10 +1,9 @@
-venv/
-frontend/node_modules/
-frontend/.next/
+**/venv/
+**/node_modules/
+**/.next/
 **/__pycache__/
 **/*.pyc
+**/data/
 .env
-**/*.db
-**/chroma_db/
 .git/
 .DS_Store

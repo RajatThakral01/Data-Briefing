@@ -2,150 +2,189 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Design tokens. Components use these through Tailwind names (bg-page, text-ink-2, ...), never raw hex. */
+:root {
+  color-scheme: light;
+
+  --page: #f7f5f0;
+  --card: #ffffff;
+  --subtle: #efece5;
+
+  --ink-1: #1a1a1a;
+  --ink-2: #5c5a55;
+  --ink-3: #6f6c64;
+
+  --line: #e6e2d9;
+  --line-strong: #cfcac0;
+
+  --accent: #2b5fd9;
+  --accent-hover: #234fb8;
+  --accent-wash: #e8eefc;
+
+  --good: #1d7a3a;
+  --good-wash: #e7f4ea;
+  --bad: #b42318;
+  --bad-wash: #fbeae8;
+  --warn: #8a5a00;
+  --warn-wash: #fdf3dc;
+
+  /* Chart series, in this order (validated for colour-blind separation on the white card). */
+  --series-1: #2b5fd9;
+  --series-2: #d9662b;
+  --series-3: #16927f;
+  --series-4: #c28a12;
+  --series-5: #a64d9c;
+  --series-6: #6b8e23;
+  --series-other: #b4b0a8;
+  --grid: #eeebe4;
+  --axis: #cfcac0;
+}
+
 @layer base {
-  :root {
-    --bg-primary: #0a0a0f;
-    --bg-card: #0f0f1a;
-    --accent-cyan: #00d4ff;
-    --accent-purple: #7b2fff;
-    --accent-orange: #ff6b35;
-    --accent-green: #00ff88;
-    --text-primary: #e2e8f0;
-    --text-muted: #64748b;
-    --border-subtle: rgba(0, 212, 255, 0.15);
-    --glow-cyan: 0 0 20px rgba(0, 212, 255, 0.1);
+  html {
+    background: var(--page);
+    color: var(--ink-1);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
   }
-  
   body {
-    background-color: #0a0a0f;
-    color: #e2e8f0;
-    font-family: 'Inter', sans-serif;
-    --bg-card-hover: #161625;
+    @apply font-sans text-base;
+  }
+  ::selection {
+    background: var(--accent-wash);
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 4px;
   }
 }
 
-.data-card {
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-subtle);
-  border-radius: 0.75rem;
-  transition: all 0.3s ease;
-}
-
-.data-card:hover {
-  box-shadow: var(--glow-cyan);
-}
-
-.bg-card {
-  background-color: var(--bg-card);
-}
-
-.grid-bg {
-  background-image: 
-    linear-gradient(rgba(0,212,255,0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0,212,255,0.03) 1px, transparent 1px);
-  background-size: 40px 40px;
-}
-
-/* ── Display font utility ───────────────────────────── */
-.font-display {
-  font-family: var(--font-display), 'Inter', sans-serif;
-}
-
-/* ── Keyframes ──────────────────────────────────────── */
-
-/* Marching dashes (rotating dashed border on upload zone) */
-@keyframes marchingDashes {
-  0% {
-    background-position: 0 0, 100% 0, 100% 100%, 0 100%;
+@layer utilities {
+  .tabular {
+    font-variant-numeric: tabular-nums;
   }
-  100% {
-    background-position: 40px 0, 100% 40px,
-      calc(100% - 40px) 100%, 0 calc(100% - 40px);
+  .prose-width {
+    max-width: 760px;
   }
 }
 
-/* Blue scan line sweeping top → bottom */
-@keyframes scanLine {
-  0%   { top: -2px;  opacity: 0.7; }
-  85%  { opacity: 0.5; }
-  100% { top: 100%;  opacity: 0; }
+/* Progress canvas: dotted grid, and the lines between workflow nodes. */
+.flow-grid {
+  background-image: radial-gradient(circle, var(--line-strong) 1px, transparent 1.2px);
+  background-size: 20px 20px;
+  background-position: center;
+}
+.flow-dashed {
+  background-image: repeating-linear-gradient(180deg, var(--line-strong) 0 4px, transparent 4px 8px);
+}
+.flow-moving {
+  background-image: repeating-linear-gradient(180deg, var(--accent) 0 6px, transparent 6px 12px);
+  background-size: 2px 12px;
+  animation: flow-y 0.6s linear infinite;
+}
+.flow-packet {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-wash);
+  transform: translate(-50%, -50%);
+  animation: packet-y 1.4s ease-in-out infinite;
+}
+.node-pulse {
+  animation: node-pulse 1.8s ease-out infinite;
+}
+@media (min-width: 1024px) {
+  .flow-dashed {
+    background-image: repeating-linear-gradient(90deg, var(--line-strong) 0 4px, transparent 4px 8px);
+  }
+  .flow-moving {
+    background-image: repeating-linear-gradient(90deg, var(--accent) 0 6px, transparent 6px 12px);
+    background-size: 12px 2px;
+    animation-name: flow-x;
+  }
+  .flow-packet {
+    top: 50%;
+    left: 0;
+    animation-name: packet-x;
+  }
+}
+@keyframes flow-x {
+  to {
+    background-position: 12px 0;
+  }
+}
+@keyframes flow-y {
+  to {
+    background-position: 0 12px;
+  }
+}
+@keyframes packet-x {
+  0% { left: 0; opacity: 0; }
+  15%, 85% { opacity: 1; }
+  100% { left: 100%; opacity: 0; }
+}
+@keyframes packet-y {
+  0% { top: 0; opacity: 0; }
+  15%, 85% { opacity: 1; }
+  100% { top: 100%; opacity: 0; }
+}
+@keyframes node-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(43, 95, 217, 0.35); }
+  100% { box-shadow: 0 0 0 14px rgba(43, 95, 217, 0); }
 }
 
-/* Pulse glow on nodes and active indicators */
-@keyframes pulseGlow {
-  0%, 100% { box-shadow: 0 0 6px rgba(59,130,246,0.25); }
-  50%       { box-shadow: 0 0 20px rgba(59,130,246,0.6); }
+/* Start page: a soft accent glow over a faint dotted grid that fades out towards the edges. */
+.hero-backdrop {
+  background:
+    radial-gradient(ellipse 60% 55% at 72% 30%, color-mix(in srgb, var(--accent) 13%, transparent), transparent 70%),
+    radial-gradient(ellipse 40% 40% at 15% 10%, color-mix(in srgb, var(--series-2) 7%, transparent), transparent 70%);
+}
+.hero-grid {
+  background-image: radial-gradient(circle, var(--line-strong) 1px, transparent 1.2px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 30%, transparent 75%);
+}
+.fade-up {
+  animation: fade-up 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
 }
 
-/* Horizontal beam sweep for CSV morph */
-@keyframes beamSweep {
-  0%   { left: -4%; }
-  70%  { left: 104%; }
-  100% { left: 104%; }
+@media (prefers-reduced-motion: reduce) {
+  .flow-moving {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
-/* Fade + slide up entrance for cards */
-@keyframes fadeSlideUp {
-  from { opacity: 0; transform: translateY(24px); }
-  to   { opacity: 1; transform: translateY(0); }
+/* "Save report as PDF": white paper, no sticky chrome, cards kept whole. */
+@media print {
+  html,
+  body {
+    background: #fff;
+  }
+  header,
+  nav {
+    position: static !important;
+  }
+  article,
+  figure,
+  section > div > div {
+    break-inside: avoid;
+  }
+  a {
+    text-decoration: none;
+  }
 }
-
-/* Pipeline step sequential light-up */
-@keyframes stepActivate {
-  0%   { opacity: 0.4; }
-  100% { opacity: 1; }
-}
-
-/* Counter digit count-up flash */
-@keyframes counterFlash {
-  0%   { color: #fff; }
-  100% { color: #3b82f6; }
-}
-
-/* Rotating domain word: fade out up */
-@keyframes wordOut {
-  0%   { opacity: 1; transform: translateY(0); }
-  100% { opacity: 0; transform: translateY(-16px); }
-}
-
-/* Rotating domain word: fade in up */
-@keyframes wordIn {
-  0%   { opacity: 0; transform: translateY(16px); }
-  100% { opacity: 1; transform: translateY(0); }
-}
-
-/* Subtle floating for hero morph container */
-@keyframes floatY {
-  0%, 100% { transform: translateY(0px); }
-  50%       { transform: translateY(-6px); }
-}
-
-/* ── Utility classes ────────────────────────────────── */
-
-.marching-border {
-  background-image:
-    repeating-linear-gradient(90deg, #3b82f6 0, #3b82f6 8px, transparent 8px, transparent 16px),
-    repeating-linear-gradient(180deg, #3b82f6 0, #3b82f6 8px, transparent 8px, transparent 16px),
-    repeating-linear-gradient(90deg, #3b82f6 0, #3b82f6 8px, transparent 8px, transparent 16px),
-    repeating-linear-gradient(180deg, #3b82f6 0, #3b82f6 8px, transparent 8px, transparent 16px);
-  background-size: 40px 2px, 2px 40px, 40px 2px, 2px 40px;
-  background-position: 0 0, 100% 0, 100% 100%, 0 100%;
-  background-repeat: no-repeat;
-  animation: marchingDashes 1s linear infinite;
-}
-
-.animate-fade-slide-up {
-  animation: fadeSlideUp 0.6s ease-out forwards;
-  opacity: 0;
-}
-
-.animate-float {
-  animation: floatY 4s ease-in-out infinite;
-}
-
-.animate-pulse-glow {
-  animation: pulseGlow 2s ease-in-out infinite;
-}
-
-.word-in  { animation: wordIn  0.35s ease-out forwards; }
-.word-out { animation: wordOut 0.3s ease-in  forwards; }

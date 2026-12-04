@@ -1,0 +1,4596 @@
+{
+ "dataset": {
+  "session_id": "e6e38e3f44a6406ebda302d671a914d3",
+  "filename": "retail_sales.csv",
+  "source": "sample:retail_sales",
+  "rows": 6237,
+  "columns": 15,
+  "expires_in_hours": 24
+ },
+ "profile": {
+  "domain": "ecommerce",
+  "title": "Online and store sales orders",
+  "summary": "A record of each product sold across our channels, with customer, city, price, revenue and whether it was returned.",
+  "row_meaning": "Each row is one order line for a product sold to a customer.",
+  "main_metric": "Revenue",
+  "generated_by": "ai",
+  "columns": [
+   {
+    "name": "Order ID",
+    "label": "Order number",
+    "description": "The unique code assigned to each order.",
+    "semantic_type": "identifier",
+    "role": "identifier",
+    "sensitivity": "internal",
+    "sensitivity_reason": "Business financials or performance",
+    "aggregation": "count_distinct",
+    "unit": null,
+    "positive_value": null,
+    "synonyms": [
+     "order code",
+     "order id",
+     "order reference"
+    ],
+    "is_main_metric": false,
+    "user_edited": [],
+    "stats": {
+     "missing_pct": 0.0,
+     "unique_count": 6200,
+     "examples": [
+      "ORD-100406",
+      "ORD-100504",
+      "ORD-101220"
+     ]
+    }
+   },
+   {
+    "name": "Order Date",
+    "label": "Order date",
+    "description": "The date the order was placed.",
+    "semantic_type": "date",
+    "role": "time",
+    "sensitivity": "public",
+    "sensitivity_reason": "",
+    "aggregation": "none",
+    "unit": null,
+    "positive_value": null,
+    "synonyms": [
+     "sale date",
+     "purchase date",
+     "date sold"
+    ],
+    "is_main_metric": false,
+    "user_edited": [],
+    "stats": {
+     "missing_pct": 0.0,
+     "unique_count": 1540,
+     "examples": [
+      "2025-01-11",
+      "2025-09-21",
+      "31/12/2025"
+     ]
+    }
+   },
+   {
+    "name": "Customer Name",
+    "label": "Customer name",
+    "description": "The name of the customer who placed the order.",
+    "semantic_type": "person_name",
+    "role": "identifier",
+    "sensitivity": "personal",
+    "sensitivity_reason": "Contains people's names",
+    "aggregation": "count_distinct",
+    "unit": null,
+    "positive_value": null,
+    "synonyms": [
+     "buyer name",
+     "client name",
+     "customer"
+    ],
+    "is_main_metric": false,
+    "user_edited": [],
+    "stats": {
+     "missing_pct": 0.0,
+     "unique_count": 551,
+     "examples": [
+      "M. M.",
+      "S. P.",
+      "A. M."
+     ]
+    }
+   },
+   {
+    "name": "Customer Email",
+    "label": "Customer email",
+    "description": "The email address the customer used to order.",
+    "semantic_type": "email",
+    "role": "identifier",
+    "sensitivity": "personal",
+    "sensitivity_reason": "Contains email addresses",
+    "aggregation": "count_distinct",
+    "unit": null,
+    "positive_value": null,
+    "synonyms": [
+     "buyer email",
+     "contact email",
+     "customer address"
+    ],
+    "is_main_metric": false,
+    "user_edited": [],
+    "stats": {
+     "missing_pct": 0.0,
+     "unique_count": 800,
+     "examples": [
+      "m***@example.org",
+      "s***@example.net",
+      "a***@example.net"
+     ]
+    }
+   },
+   {
+    "name": "City",
+    "label": "City",
+    "description": "The city the order was delivered to or placed from.",
+    "semantic_type": "location",
+    "role": "dimension",
+    "sensitivity": "public",
+    "sensitivity_reason": "",
+    "aggregation": "none",
+    "unit": null,
+    "positive_value": null,
+    "synonyms": [
+     "location",
+     "town",
+     "delivery city"
+    ],
+    "is_main_metric": false,
+    "user_edited": [],
+    "stats": {
+     "missing_pct": 0.1,
+     "unique_count": 15,
+     "examples": [
+      "Bengaluru",
+      "Kolkata",
+      "Hyderabad"
+     ]
+    }
+   },
+   {
+    "name": "Category",
+    "label": "Product category",
+    "description": "The broad group the product belongs to, such as Fashion or Grocery.",
+    "semantic_type": "category",
+    "role": "dimension",
+    "sensitivity": "public",
+    "sensitivity_reason": "",
+    "aggregation": "none",
+    "unit": null,
+    "positive_value": null,
+    "synonyms": [
+     "product group",
+     "type",
+     "department"
+    ],
+    "is_main_metric": false,
+    "user_edited": [],
+    "stats": {
+     "missing_pct": 0.0,
+     "unique_count": 6,
+     "examples": [
+      "Electronics",
+      "Grocery",
+      "Fashion"
+     ]
+    }
+   },
+   {
+    "name": "Product",
+    "label": "Product",
+    "description": "The specific item that was sold.",
+    "semantic_type": "category",
+    "role": "dimension",
+    "sensitivity": "public",
+    "sensitivity_reason": "",
+    "aggregation": "none",
+    "unit": null,
+    "positive_value": null,
+    "synonyms": [
+     "item",
+     "product name",
+     "goods"
+    ],
+    "is_main_metric": false,
+    "user_edited": [],
+    "stats": {
+     "missing_pct": 0.0,
+     "unique_count": 30,
+     "examples": [
+      "Smartwatch",
+      "Power Bank",
+      "Organic Honey"
+     ]
+    }
+   },
+   {
+    "name": "Channel",
+    "label": "Sales channel",
+    "description": "The route through which the order was made, such as the website or a store.",
+    "semantic_type": "category",
+    "role": "dimension",
+    "sensitivity": "public",
+    "sensitivity_reason": "",
+    "aggregation": "none",
+    "unit": null,
+    "positive_value": null,
+    "synonyms": [
+     "sales channel",
+     "where sold",
+     "platform"
+    ],
+    "is_main_metric": false,
+    "user_edited": [],
+    "stats": {
+     "missing_pct": 0.0,
+     "unique_count": 4,
+     "examples": [
+      "Website",
+      "Mobile App",
+      "Marketplace"
+     ]
+    }
+   },
+   {
+    "name": "Quantity",
+    "label": "Units sold",
+    "description": "The number of units of the product in the order.",
+    "semantic_type": "count",
+    "role": "metric",
+    "sensitivity": "internal",
+    "sensitivity_reason": "Business financials or performance",
+    "aggregation": "sum",
+    "unit": null,
+    "positive_value": null,
+    "synonyms": [
+     "units",
+     "number sold",
+     "volume"
+    ],
+    "is_main_metric": false,
+    "user_edited": [],
+    "stats": {
+     "missing_pct": 0.0,
+     "unique_count": 4,
+     "examples": [
+      "3",
+      "1",
+      "2"
+     ]
+    }
+   },
+   {
+    "name": "Unit Price",
+    "label": "Unit price",
+    "description": "The price of one unit of the product in rupees.",
+    "semantic_type": "money",
+    "role": "metric",
+    "sensitivity": "internal",
+    "sensitivity_reason": "Business financials",
+    "aggregation": "average",
+    "unit": "₹",
+    "positive_value": null,
+    "synonyms": [
+     "price",
+     "item price",
+     "cost per unit"
+    ],
+    "is_main_metric": false,
+    "user_edited": [],
+    "stats": {
+     "missing_pct": 0.2,
+     "unique_count": 1904,
+     "examples": [
+      "4489",
+      "3639",
+      "14419"
+     ]
+    }
+   },
+   {
+    "name": "Discount %",
+    "label": "Discount percent",
+    "description": "The percentage discount given on the order.",
+    "semantic_type": "percent",
+    "role": "metric",
+    "sensitivity": "internal",
+    "sensitivity_reason": "Business financials or performance",
+    "aggregation": "average",
+    "unit": "%",
+    "positive_value": null,
+    "synonyms": [
+     "discount",
+     "markdown",
+     "sale percent"
+    ],
+    "is_main_metric": false,
+    "user_edited": [],
+    "stats": {
+     "missing_pct": 0.0,
+     "unique_count": 6,
+     "examples": [
+      "0",
+      "20",
+      "30"
+     ]
+    }
+   },
+   {
+    "name": "Revenue",
+    "label": "Revenue",
+    "description": "The money earned from the order after discounts, in rupees.",
+    "semantic_type": "money",
+    "role": "metric",
+    "sensitivity": "internal",
+    "sensitivity_reason": "Business financials",
+    "aggregation": "sum",
+    "unit": "₹",
+    "positive_value": null,
+    "synonyms": [
+     "sales",
+     "income",
+     "sales value"
+    ],
+    "is_main_metric": true,
+    "user_edited": [],
+    "stats": {
+     "missing_pct": 0.0,
+     "unique_count": 3725,
+     "examples": [
+      "66537.0",
+      "8199.0",
+      "1198.0"
+     ]
+    }
+   },
+   {
+    "name": "Payment Method",
+    "label": "Payment method",
+    "description": "How the customer paid for the order.",
+    "semantic_type": "category",
+    "role": "dimension",
+    "sensitivity": "internal",
+    "sensitivity_reason": "Business financials or performance",
+    "aggregation": "none",
+    "unit": null,
+    "positive_value": null,
+    "synonyms": [
+     "how paid",
+     "payment type",
+     "payment mode"
+    ],
+    "is_main_metric": false,
+    "user_edited": [],
+    "stats": {
+     "missing_pct": 0.0,
+     "unique_count": 5,
+     "examples": [
+      "Net Banking",
+      "Debit Card",
+      "Credit Card"
+     ]
+    }
+   },
+   {
+    "name": "Rating",
+    "label": "Customer rating",
+    "description": "The score, from 1 to 5, the customer gave the order.",
+    "semantic_type": "score",
+    "role": "metric",
+    "sensitivity": "internal",
+    "sensitivity_reason": "Business financials or performance",
+    "aggregation": "average",
+    "unit": null,
+    "positive_value": null,
+    "synonyms": [
+     "review score",
+     "stars",
+     "satisfaction"
+    ],
+    "is_main_metric": false,
+    "user_edited": [],
+    "stats": {
+     "missing_pct": 9.4,
+     "unique_count": 5,
+     "examples": [
+      "4.0",
+      "3.0",
+      "5.0"
+     ]
+    }
+   },
+   {
+    "name": "Returned",
+    "label": "Returned",
+    "description": "Whether the customer sent the order back.",
+    "semantic_type": "boolean",
+    "role": "metric",
+    "sensitivity": "internal",
+    "sensitivity_reason": "Business financials or performance",
+    "aggregation": "rate",
+    "unit": null,
+    "positive_value": "Yes",
+    "synonyms": [
+     "return rate",
+     "sent back",
+     "refunded"
+    ],
+    "is_main_metric": false,
+    "user_edited": [],
+    "stats": {
+     "missing_pct": 0.0,
+     "unique_count": 2,
+     "examples": [
+      "Yes",
+      "No"
+     ]
+    }
+   }
+  ]
+ },
+ "cleaning": {
+  "fixes": [
+   {
+    "id": "tidy_text:City",
+    "kind": "tidy_text",
+    "column": "City",
+    "safety": "auto",
+    "applied": true,
+    "done_text": "Tidied spelling in ‘City’",
+    "question": "Tidy spelling in ‘City’?",
+    "detail": "Fixed extra spaces and capital letters in 118 values.",
+    "affected": 118,
+    "examples": [
+     {
+      "before": "“mumbai ”",
+      "after": "Mumbai"
+     },
+     {
+      "before": "“DELHI”",
+      "after": "Delhi"
+     },
+     {
+      "before": "“bengaluru”",
+      "after": "Bengaluru"
+     },
+     {
+      "before": "“delhi ”",
+      "after": "Delhi"
+     }
+    ],
+    "params": {
+     "mapping": {
+      "mumbai ": "Mumbai",
+      "DELHI": "Delhi",
+      "bengaluru": "Bengaluru",
+      "delhi ": "Delhi"
+     }
+    }
+   },
+   {
+    "id": "convert_numbers:Unit Price",
+    "kind": "convert_numbers",
+    "column": "Unit Price",
+    "safety": "auto",
+    "applied": true,
+    "done_text": "Turned ‘Unit price’ into numbers",
+    "question": "Turn ‘Unit price’ into numbers?",
+    "detail": "It was stored as text, with ₹ signs and commas in 955 values.",
+    "affected": 6227,
+    "examples": [
+     {
+      "before": "₹339",
+      "after": "339"
+     },
+     {
+      "before": "₹1,109",
+      "after": "1109"
+     },
+     {
+      "before": "₹1,019",
+      "after": "1019"
+     }
+    ],
+    "params": {}
+   },
+   {
+    "id": "standardise_dates:Order Date",
+    "kind": "standardise_dates",
+    "column": "Order Date",
+    "safety": "auto",
+    "applied": true,
+    "done_text": "Read ‘Order date’ as dates",
+    "question": "Read ‘Order date’ as dates?",
+    "detail": "It mixed 3 date formats (15/03/2024, 2024-03-15, Mar 15, 2024).",
+    "affected": 6237,
+    "examples": [
+     {
+      "before": "2024-03-04",
+      "after": "04 Mar 2024"
+     },
+     {
+      "before": "22/03/2024",
+      "after": "22 Mar 2024"
+     },
+     {
+      "before": "Jan 06, 2024",
+      "after": "06 Jan 2024"
+     }
+    ],
+    "params": {}
+   },
+   {
+    "id": "merge_values:City:Bengaluru",
+    "kind": "merge_values",
+    "column": "City",
+    "safety": "proposed",
+    "applied": false,
+    "done_text": "Merged ‘Bangalore’ into ‘Bengaluru’",
+    "question": "‘Bangalore’ and ‘Bengaluru’ look like the same city. Merge them?",
+    "detail": "Affects 33 order lines in ‘City’.",
+    "affected": 33,
+    "examples": [
+     {
+      "before": "Bangalore",
+      "after": "Bengaluru"
+     }
+    ],
+    "params": {
+     "mapping": {
+      "Bangalore": "Bengaluru"
+     }
+    }
+   },
+   {
+    "id": "merge_values:City:Mumbai",
+    "kind": "merge_values",
+    "column": "City",
+    "safety": "proposed",
+    "applied": false,
+    "done_text": "Merged ‘Bombay’ into ‘Mumbai’",
+    "question": "‘Bombay’ and ‘Mumbai’ look like the same city. Merge them?",
+    "detail": "Affects 27 order lines in ‘City’.",
+    "affected": 27,
+    "examples": [
+     {
+      "before": "Bombay",
+      "after": "Mumbai"
+     }
+    ],
+    "params": {
+     "mapping": {
+      "Bombay": "Mumbai"
+     }
+    }
+   },
+   {
+    "id": "merge_values:City:Delhi",
+    "kind": "merge_values",
+    "column": "City",
+    "safety": "proposed",
+    "applied": false,
+    "done_text": "Merged ‘New Delhi’ into ‘Delhi’",
+    "question": "‘New Delhi’ and ‘Delhi’ look like the same city. Merge them?",
+    "detail": "Affects 24 order lines in ‘City’.",
+    "affected": 24,
+    "examples": [
+     {
+      "before": "New Delhi",
+      "after": "Delhi"
+     }
+    ],
+    "params": {
+     "mapping": {
+      "New Delhi": "Delhi"
+     }
+    }
+   },
+   {
+    "id": "remove_duplicates",
+    "kind": "remove_duplicates",
+    "column": null,
+    "safety": "auto",
+    "applied": true,
+    "done_text": "Removed 37 repeated order lines",
+    "question": "Remove 37 repeated order lines?",
+    "detail": "These rows were exact copies of other rows, so they would have been counted twice.",
+    "affected": 37,
+    "examples": [],
+    "params": {}
+   },
+   {
+    "id": "label_missing:City",
+    "kind": "label_missing",
+    "column": "City",
+    "safety": "auto",
+    "applied": true,
+    "done_text": "Marked 6 blank ‘City’ values as ‘Unknown’",
+    "question": "Mark 6 blank ‘City’ values as ‘Unknown’?",
+    "detail": "Blank groups are kept and shown as 'Unknown' instead of being dropped.",
+    "affected": 6,
+    "examples": [
+     {
+      "before": "(blank)",
+      "after": "Unknown"
+     }
+    ],
+    "params": {}
+   },
+   {
+    "id": "fill_missing:Unit Price",
+    "kind": "fill_missing",
+    "column": "Unit Price",
+    "safety": "proposed",
+    "applied": false,
+    "done_text": "Filled 10 blank ‘Unit price’ values with ₹2,349",
+    "question": "10 order lines have no unit price. Fill them with the typical value (₹2,349)?",
+    "detail": "Leaving them blank is also fine: blanks are simply skipped in totals and averages.",
+    "affected": 10,
+    "examples": [
+     {
+      "before": "(blank)",
+      "after": "2349"
+     }
+    ],
+    "params": {
+     "value": 2349.0
+    }
+   }
+  ],
+  "rows_before": 6237,
+  "merges_by": "ai",
+  "rows_after": 6200,
+  "hidden_columns": [],
+  "applied_count": 5,
+  "open_questions": 4
+ },
+ "analysis": {
+  "title": "Online and store sales orders",
+  "domain": "ecommerce",
+  "row_count": 6200,
+  "period": {
+   "column": "Order Date",
+   "start": "2024-01-01",
+   "end": "2025-12-31",
+   "grain": "month"
+  },
+  "findings": [
+   {
+    "id": "f0",
+    "kind": "kpi",
+    "title": "Revenue: ₹3.83 Cr; Order lines: 6,200; Average order line value: ₹6,171; Returned: 5.9%.",
+    "explanation": "",
+    "action": "",
+    "metric": "Revenue",
+    "dimension": null,
+    "segment": null,
+    "facts": {
+     "kpi1": {
+      "id": "f0.kpi1",
+      "value": 38258877.199999996,
+      "display": "₹3.83 Cr",
+      "format": "money",
+      "label": "Revenue (whole file)"
+     },
+     "kpi1_change": {
+      "id": "f0.kpi1_change",
+      "value": 18.532806307480996,
+      "display": "up 18.5%",
+      "format": "percent",
+      "label": "Revenue in December 2025 compared with December 2024"
+     },
+     "kpi2": {
+      "id": "f0.kpi2",
+      "value": 6200.0,
+      "display": "6,200",
+      "format": "count",
+      "label": "Order lines (whole file)"
+     },
+     "kpi2_change": {
+      "id": "f0.kpi2_change",
+      "value": 27.927927927927932,
+      "display": "up 27.9%",
+      "format": "percent",
+      "label": "Order lines in December 2025 compared with December 2024"
+     },
+     "kpi3": {
+      "id": "f0.kpi3",
+      "value": 6170.78664516129,
+      "display": "₹6,171",
+      "format": "money",
+      "label": "Average order line value (whole file)"
+     },
+     "kpi3_change": {
+      "id": "f0.kpi3_change",
+      "value": -7.344073942743734,
+      "display": "down 7.3%",
+      "format": "percent",
+      "label": "Average order line value in December 2025 compared with December 2024"
+     },
+     "kpi4": {
+      "id": "f0.kpi4",
+      "value": 0.059032258064516126,
+      "display": "5.9%",
+      "format": "rate",
+      "label": "Returned (whole file)"
+     },
+     "kpi4_change": {
+      "id": "f0.kpi4_change",
+      "value": -1.221291714249461,
+      "display": "down 1.2 pts",
+      "format": "number",
+      "label": "Returned in December 2025 compared with December 2024"
+     }
+    },
+    "impact": 0.0,
+    "confidence": "high",
+    "chart": null,
+    "evidence": {
+     "check": "kpis"
+    }
+   },
+   {
+    "id": "f1",
+    "kind": "seasonality",
+    "title": "November is a peak month every year: revenue is 53% above a typical month in 2024, but only 26% above in 2025.",
+    "explanation": "Compared with the median month of each year. The November 2025 peak was weaker than the year before.",
+    "action": "Plan stock, staff and budget around November, and look into why the 2025 peak was smaller.",
+    "metric": "Revenue",
+    "dimension": null,
+    "segment": null,
+    "facts": {
+     "month": {
+      "id": "f1.month",
+      "value": null,
+      "display": "November",
+      "format": "text",
+      "label": "Peak month"
+     },
+     "year_prev": {
+      "id": "f1.year_prev",
+      "value": null,
+      "display": "2024",
+      "format": "text",
+      "label": "Earlier year"
+     },
+     "year_last": {
+      "id": "f1.year_last",
+      "value": null,
+      "display": "2025",
+      "format": "text",
+      "label": "Latest year"
+     },
+     "uplift_prev": {
+      "id": "f1.uplift_prev",
+      "value": 52.637371054396674,
+      "display": "53%",
+      "format": "percent",
+      "label": "November 2024 above a typical month"
+     },
+     "uplift_last": {
+      "id": "f1.uplift_last",
+      "value": 25.75459315322157,
+      "display": "26%",
+      "format": "percent",
+      "label": "November 2025 above a typical month"
+     }
+    },
+    "impact": 0.8051,
+    "confidence": "high",
+    "chart": {
+     "type": "line",
+     "title": "Revenue by month",
+     "x": "x",
+     "y": "value",
+     "series": null,
+     "x_label": "Month",
+     "y_label": "Revenue",
+     "y_format": "money",
+     "unit": "₹",
+     "data": [
+      {
+       "x": "2024-01-01",
+       "label": "Jan 2024",
+       "value": 1353432.9
+      },
+      {
+       "x": "2024-02-01",
+       "label": "Feb 2024",
+       "value": 1256494.15
+      },
+      {
+       "x": "2024-03-01",
+       "label": "Mar 2024",
+       "value": 1338151.7
+      },
+      {
+       "x": "2024-04-01",
+       "label": "Apr 2024",
+       "value": 1497367.85
+      },
+      {
+       "x": "2024-05-01",
+       "label": "May 2024",
+       "value": 1731895.5
+      },
+      {
+       "x": "2024-06-01",
+       "label": "Jun 2024",
+       "value": 1180452.2
+      },
+      {
+       "x": "2024-07-01",
+       "label": "Jul 2024",
+       "value": 1509355.45
+      },
+      {
+       "x": "2024-08-01",
+       "label": "Aug 2024",
+       "value": 1673418.65
+      },
+      {
+       "x": "2024-09-01",
+       "label": "Sep 2024",
+       "value": 1568214.45
+      },
+      {
+       "x": "2024-10-01",
+       "label": "Oct 2024",
+       "value": 1883134.9
+      },
+      {
+       "x": "2024-11-01",
+       "label": "Nov 2024",
+       "value": 2294691.7
+      },
+      {
+       "x": "2024-12-01",
+       "label": "Dec 2024",
+       "value": 1378553.5
+      },
+      {
+       "x": "2025-01-01",
+       "label": "Jan 2025",
+       "value": 1515569.45
+      },
+      {
+       "x": "2025-02-01",
+       "label": "Feb 2025",
+       "value": 1462554.35
+      },
+      {
+       "x": "2025-03-01",
+       "label": "Mar 2025",
+       "value": 707410.0
+      },
+      {
+       "x": "2025-04-01",
+       "label": "Apr 2025",
+       "value": 2137445.7
+      },
+      {
+       "x": "2025-05-01",
+       "label": "May 2025",
+       "value": 1476146.4
+      },
+      {
+       "x": "2025-06-01",
+       "label": "Jun 2025",
+       "value": 1384466.2
+      },
+      {
+       "x": "2025-07-01",
+       "label": "Jul 2025",
+       "value": 1621371.55
+      },
+      {
+       "x": "2025-08-01",
+       "label": "Aug 2025",
+       "value": 1817062.75
+      },
+      {
+       "x": "2025-09-01",
+       "label": "Sep 2025",
+       "value": 1567929.85
+      },
+      {
+       "x": "2025-10-01",
+       "label": "Oct 2025",
+       "value": 2264373.35
+      },
+      {
+       "x": "2025-11-01",
+       "label": "Nov 2025",
+       "value": 2005346.5
+      },
+      {
+       "x": "2025-12-01",
+       "label": "Dec 2025",
+       "value": 1634038.15
+      }
+     ],
+     "reference": null,
+     "highlight": [
+      "2024-11-01",
+      "2025-11-01"
+     ],
+     "horizontal": false
+    },
+    "evidence": {
+     "years": [
+      2024,
+      2025
+     ],
+     "check": "seasonality:Revenue"
+    }
+   },
+   {
+    "id": "f2",
+    "kind": "concentration",
+    "title": "Electronics alone brings 63% of revenue, out of 6 product category groups.",
+    "explanation": "A large share depends on a few groups, which is a strength and a risk.",
+    "action": "Protect the top product category groups, and test growth in the next ones.",
+    "metric": "Revenue",
+    "dimension": "Category",
+    "segment": null,
+    "facts": {
+     "share": {
+      "id": "f2.share",
+      "value": 62.770249436384404,
+      "display": "63%",
+      "format": "percent",
+      "label": "Share of revenue"
+     },
+     "top_n": {
+      "id": "f2.top_n",
+      "value": 1.0,
+      "display": "1",
+      "format": "count",
+      "label": "Number of top product category groups"
+     },
+     "groups": {
+      "id": "f2.groups",
+      "value": 6.0,
+      "display": "6",
+      "format": "count",
+      "label": "Number of product category groups"
+     },
+     "names": {
+      "id": "f2.names",
+      "value": null,
+      "display": "Electronics",
+      "format": "text",
+      "label": "Top groups"
+     }
+    },
+    "impact": 0.7777,
+    "confidence": "high",
+    "chart": {
+     "type": "bar",
+     "title": "Revenue by product category",
+     "x": "x",
+     "y": "value",
+     "series": null,
+     "x_label": "Product category",
+     "y_label": "Revenue",
+     "y_format": "money",
+     "unit": "₹",
+     "data": [
+      {
+       "x": "Electronics",
+       "value": 24015192.65,
+       "rows": 1364
+      },
+      {
+       "x": "Home & Kitchen",
+       "value": 5339736.25,
+       "rows": 1135
+      },
+      {
+       "x": "Fashion",
+       "value": 4740862.25,
+       "rows": 1433
+      },
+      {
+       "x": "Sports",
+       "value": 2130051.55,
+       "rows": 505
+      },
+      {
+       "x": "Beauty",
+       "value": 1232010.1,
+       "rows": 875
+      },
+      {
+       "x": "Grocery",
+       "value": 801024.4,
+       "rows": 888
+      }
+     ],
+     "reference": null,
+     "highlight": [
+      "Electronics"
+     ],
+     "horizontal": false
+    },
+    "evidence": {
+     "check": "concentration:Category"
+    }
+   },
+   {
+    "id": "f3",
+    "kind": "anomaly",
+    "title": "Revenue dropped to ₹7.07 L in March 2025, 52% below its usual level of ₹14.69 L.",
+    "explanation": "An unusual period compared with the periods just before and after it.",
+    "action": "Check what happened then (a campaign, an outage, a data problem) before acting on it.",
+    "metric": "Revenue",
+    "dimension": null,
+    "segment": null,
+    "facts": {
+     "value": {
+      "id": "f3.value",
+      "value": 707410.0,
+      "display": "₹7.07 L",
+      "format": "money",
+      "label": "Revenue in March 2025"
+     },
+     "usual": {
+      "id": "f3.usual",
+      "value": 1469350.375,
+      "display": "₹14.69 L",
+      "format": "money",
+      "label": "Usual Revenue around then"
+     },
+     "size": {
+      "id": "f3.size",
+      "value": 51.85559468755028,
+      "display": "52%",
+      "format": "percent",
+      "label": "Gap to usual"
+     },
+     "when": {
+      "id": "f3.when",
+      "value": null,
+      "display": "March 2025",
+      "format": "text",
+      "label": "When it happened"
+     }
+    },
+    "impact": 0.53,
+    "confidence": "high",
+    "chart": {
+     "type": "line",
+     "title": "Revenue by month",
+     "x": "x",
+     "y": "value",
+     "series": null,
+     "x_label": "Month",
+     "y_label": "Revenue",
+     "y_format": "money",
+     "unit": "₹",
+     "data": [
+      {
+       "x": "2024-01-01",
+       "label": "Jan 2024",
+       "value": 1353432.9
+      },
+      {
+       "x": "2024-02-01",
+       "label": "Feb 2024",
+       "value": 1256494.15
+      },
+      {
+       "x": "2024-03-01",
+       "label": "Mar 2024",
+       "value": 1338151.7
+      },
+      {
+       "x": "2024-04-01",
+       "label": "Apr 2024",
+       "value": 1497367.85
+      },
+      {
+       "x": "2024-05-01",
+       "label": "May 2024",
+       "value": 1731895.5
+      },
+      {
+       "x": "2024-06-01",
+       "label": "Jun 2024",
+       "value": 1180452.2
+      },
+      {
+       "x": "2024-07-01",
+       "label": "Jul 2024",
+       "value": 1509355.45
+      },
+      {
+       "x": "2024-08-01",
+       "label": "Aug 2024",
+       "value": 1673418.65
+      },
+      {
+       "x": "2024-09-01",
+       "label": "Sep 2024",
+       "value": 1568214.45
+      },
+      {
+       "x": "2024-10-01",
+       "label": "Oct 2024",
+       "value": 1883134.9
+      },
+      {
+       "x": "2024-11-01",
+       "label": "Nov 2024",
+       "value": 2294691.7
+      },
+      {
+       "x": "2024-12-01",
+       "label": "Dec 2024",
+       "value": 1378553.5
+      },
+      {
+       "x": "2025-01-01",
+       "label": "Jan 2025",
+       "value": 1515569.45
+      },
+      {
+       "x": "2025-02-01",
+       "label": "Feb 2025",
+       "value": 1462554.35
+      },
+      {
+       "x": "2025-03-01",
+       "label": "Mar 2025",
+       "value": 707410.0
+      },
+      {
+       "x": "2025-04-01",
+       "label": "Apr 2025",
+       "value": 2137445.7
+      },
+      {
+       "x": "2025-05-01",
+       "label": "May 2025",
+       "value": 1476146.4
+      },
+      {
+       "x": "2025-06-01",
+       "label": "Jun 2025",
+       "value": 1384466.2
+      },
+      {
+       "x": "2025-07-01",
+       "label": "Jul 2025",
+       "value": 1621371.55
+      },
+      {
+       "x": "2025-08-01",
+       "label": "Aug 2025",
+       "value": 1817062.75
+      },
+      {
+       "x": "2025-09-01",
+       "label": "Sep 2025",
+       "value": 1567929.85
+      },
+      {
+       "x": "2025-10-01",
+       "label": "Oct 2025",
+       "value": 2264373.35
+      },
+      {
+       "x": "2025-11-01",
+       "label": "Nov 2025",
+       "value": 2005346.5
+      },
+      {
+       "x": "2025-12-01",
+       "label": "Dec 2025",
+       "value": 1634038.15
+      }
+     ],
+     "reference": null,
+     "highlight": [
+      "2025-03-01"
+     ],
+     "horizontal": false
+    },
+    "evidence": {
+     "grain": "month",
+     "residual": -0.519,
+     "check": "anomaly:Revenue:all:2025-03-01"
+    }
+   },
+   {
+    "id": "f4",
+    "kind": "trend",
+    "title": "Share of order lines with a discount rose steadily from 19.1% to 45.1% between January 2024 and December 2025.",
+    "explanation": "A steady rise across 24 months, not a one-off.",
+    "action": "Decide whether this trend is intended, and plan for it continuing.",
+    "metric": "discount_share",
+    "dimension": null,
+    "segment": null,
+    "facts": {
+     "start": {
+      "id": "f4.start",
+      "value": 0.19148936170212766,
+      "display": "19.1%",
+      "format": "rate",
+      "label": "Share of order lines with a discount, first 3 months"
+     },
+     "end": {
+      "id": "f4.end",
+      "value": 0.4506172839506173,
+      "display": "45.1%",
+      "format": "rate",
+      "label": "Share of order lines with a discount, last 3 months"
+     },
+     "change": {
+      "id": "f4.change",
+      "value": 25.912792224848964,
+      "display": "25.9 pts",
+      "format": "number",
+      "label": "Change over the period"
+     },
+     "from": {
+      "id": "f4.from",
+      "value": null,
+      "display": "January 2024",
+      "format": "text",
+      "label": "Start of the period"
+     },
+     "to": {
+      "id": "f4.to",
+      "value": null,
+      "display": "December 2025",
+      "format": "text",
+      "label": "End of the period"
+     },
+     "periods": {
+      "id": "f4.periods",
+      "value": 24.0,
+      "display": "24",
+      "format": "count",
+      "label": "Number of months"
+     }
+    },
+    "impact": 0.5144,
+    "confidence": "high",
+    "chart": {
+     "type": "line",
+     "title": "Share of order lines with a discount by month",
+     "x": "x",
+     "y": "value",
+     "series": null,
+     "x_label": "Month",
+     "y_label": "Share of order lines with a discount",
+     "y_format": "rate",
+     "unit": null,
+     "data": [
+      {
+       "x": "2024-01-01",
+       "label": "Jan 2024",
+       "value": 0.175
+      },
+      {
+       "x": "2024-02-01",
+       "label": "Feb 2024",
+       "value": 0.185366
+      },
+      {
+       "x": "2024-03-01",
+       "label": "Mar 2024",
+       "value": 0.209486
+      },
+      {
+       "x": "2024-04-01",
+       "label": "Apr 2024",
+       "value": 0.271493
+      },
+      {
+       "x": "2024-05-01",
+       "label": "May 2024",
+       "value": 0.209205
+      },
+      {
+       "x": "2024-06-01",
+       "label": "Jun 2024",
+       "value": 0.256039
+      },
+      {
+       "x": "2024-07-01",
+       "label": "Jul 2024",
+       "value": 0.224806
+      },
+      {
+       "x": "2024-08-01",
+       "label": "Aug 2024",
+       "value": 0.258824
+      },
+      {
+       "x": "2024-09-01",
+       "label": "Sep 2024",
+       "value": 0.333333
+      },
+      {
+       "x": "2024-10-01",
+       "label": "Oct 2024",
+       "value": 0.3
+      },
+      {
+       "x": "2024-11-01",
+       "label": "Nov 2024",
+       "value": 0.290954
+      },
+      {
+       "x": "2024-12-01",
+       "label": "Dec 2024",
+       "value": 0.31982
+      },
+      {
+       "x": "2025-01-01",
+       "label": "Jan 2025",
+       "value": 0.358079
+      },
+      {
+       "x": "2025-02-01",
+       "label": "Feb 2025",
+       "value": 0.344681
+      },
+      {
+       "x": "2025-03-01",
+       "label": "Mar 2025",
+       "value": 0.341085
+      },
+      {
+       "x": "2025-04-01",
+       "label": "Apr 2025",
+       "value": 0.393836
+      },
+      {
+       "x": "2025-05-01",
+       "label": "May 2025",
+       "value": 0.393822
+      },
+      {
+       "x": "2025-06-01",
+       "label": "Jun 2025",
+       "value": 0.441406
+      },
+      {
+       "x": "2025-07-01",
+       "label": "Jul 2025",
+       "value": 0.409594
+      },
+      {
+       "x": "2025-08-01",
+       "label": "Aug 2025",
+       "value": 0.42
+      },
+      {
+       "x": "2025-09-01",
+       "label": "Sep 2025",
+       "value": 0.432331
+      },
+      {
+       "x": "2025-10-01",
+       "label": "Oct 2025",
+       "value": 0.43314
+      },
+      {
+       "x": "2025-11-01",
+       "label": "Nov 2025",
+       "value": 0.488372
+      },
+      {
+       "x": "2025-12-01",
+       "label": "Dec 2025",
+       "value": 0.426056
+      }
+     ],
+     "reference": null,
+     "highlight": [],
+     "horizontal": false
+    },
+    "evidence": {
+     "r2": 0.927,
+     "periods": 24,
+     "check": "trend:discount_share"
+    }
+   },
+   {
+    "id": "f5",
+    "kind": "risk_group",
+    "title": "Return rate is 17.4% for order lines in Fashion (product category) and in Marketplace (sales channel), against 5.9% overall.",
+    "explanation": "This combination stands out more than either part does on its own (367 order lines).",
+    "action": "Look into order lines in Fashion (product category) and in Marketplace (sales channel) first: it is where return rate is highest.",
+    "metric": "Returned",
+    "dimension": "Category + Channel",
+    "segment": "Fashion + Marketplace",
+    "facts": {
+     "value": {
+      "id": "f5.value",
+      "value": 0.17438692098092642,
+      "display": "17.4%",
+      "format": "rate",
+      "label": "Returned for Fashion and Marketplace"
+     },
+     "overall": {
+      "id": "f5.overall",
+      "value": 0.059032258064516126,
+      "display": "5.9%",
+      "format": "rate",
+      "label": "Returned overall"
+     },
+     "rows": {
+      "id": "f5.rows",
+      "value": 367.0,
+      "display": "367",
+      "format": "count",
+      "label": "Number of order lines"
+     },
+     "lift": {
+      "id": "f5.lift",
+      "value": 2.9540953827370053,
+      "display": "3.0×",
+      "format": "ratio",
+      "label": "Times the average"
+     }
+    },
+    "impact": 0.4708,
+    "confidence": "high",
+    "chart": {
+     "type": "bar",
+     "title": "Return rate by product category and sales channel",
+     "x": "x",
+     "y": "value",
+     "series": null,
+     "x_label": "Product category · Sales channel",
+     "y_label": "Returned",
+     "y_format": "rate",
+     "unit": null,
+     "data": [
+      {
+       "x": "Fashion · Marketplace",
+       "value": 0.174387,
+       "rows": 367
+      },
+      {
+       "x": "Fashion · Website",
+       "value": 0.082789,
+       "rows": 459
+      },
+      {
+       "x": "Sports · Mobile App",
+       "value": 0.076923,
+       "rows": 143
+      },
+      {
+       "x": "Beauty · Website",
+       "value": 0.063333,
+       "rows": 300
+      },
+      {
+       "x": "Sports · Website",
+       "value": 0.061798,
+       "rows": 178
+      },
+      {
+       "x": "Electronics · Website",
+       "value": 0.059091,
+       "rows": 440
+      },
+      {
+       "x": "Beauty · Mobile App",
+       "value": 0.058091,
+       "rows": 241
+      },
+      {
+       "x": "Electronics · Marketplace",
+       "value": 0.054545,
+       "rows": 330
+      },
+      {
+       "x": "Sports · Marketplace",
+       "value": 0.054264,
+       "rows": 129
+      },
+      {
+       "x": "Beauty · Marketplace",
+       "value": 0.051724,
+       "rows": 232
+      },
+      {
+       "x": "Beauty · Store",
+       "value": 0.04902,
+       "rows": 102
+      },
+      {
+       "x": "Grocery · Marketplace",
+       "value": 0.048246,
+       "rows": 228
+      }
+     ],
+     "reference": {
+      "value": 0.059032,
+      "label": "Overall"
+     },
+     "highlight": [
+      "Fashion · Marketplace"
+     ],
+     "horizontal": true
+    },
+    "evidence": {
+     "p_value": 4.17e-22,
+     "rows": 367,
+     "check": "risk_group:Returned:Category:Channel:Fashion:Marketplace"
+    }
+   },
+   {
+    "id": "f6",
+    "kind": "segment_gap",
+    "title": "Average order line value is ₹17,606 for Electronics (product category), compared with ₹2,945 for everything else.",
+    "explanation": "Based on 1,364 order lines; the difference is too big to be chance.",
+    "action": "Learn what works for Electronics (product category) and apply it elsewhere.",
+    "metric": "avg_value",
+    "dimension": "Category",
+    "segment": "Electronics",
+    "facts": {
+     "value": {
+      "id": "f6.value",
+      "value": 17606.446224340176,
+      "display": "₹17,606",
+      "format": "money",
+      "label": "Average order line value for Electronics (product category)"
+     },
+     "other": {
+      "id": "f6.other",
+      "value": 2945.344199751862,
+      "display": "₹2,945",
+      "format": "money",
+      "label": "Average order line value for everything else"
+     },
+     "overall": {
+      "id": "f6.overall",
+      "value": 6170.786645161291,
+      "display": "₹6,171",
+      "format": "money",
+      "label": "Average order line value overall"
+     },
+     "rows": {
+      "id": "f6.rows",
+      "value": 1364.0,
+      "display": "1,364",
+      "format": "count",
+      "label": "Number of order lines for Electronics (product category)"
+     }
+    },
+    "impact": 0.4422,
+    "confidence": "high",
+    "chart": {
+     "type": "bar",
+     "title": "Average order line value by product category",
+     "x": "x",
+     "y": "value",
+     "series": null,
+     "x_label": "Product category",
+     "y_label": "Average order line value",
+     "y_format": "money",
+     "unit": "₹",
+     "data": [
+      {
+       "x": "Electronics",
+       "value": 17606.446224,
+       "rows": 1364
+      },
+      {
+       "x": "Home & Kitchen",
+       "value": 4704.613436,
+       "rows": 1135
+      },
+      {
+       "x": "Sports",
+       "value": 4217.923861,
+       "rows": 505
+      },
+      {
+       "x": "Fashion",
+       "value": 3308.347697,
+       "rows": 1433
+      },
+      {
+       "x": "Beauty",
+       "value": 1408.011543,
+       "rows": 875
+      },
+      {
+       "x": "Grocery",
+       "value": 902.054505,
+       "rows": 888
+      }
+     ],
+     "reference": {
+      "value": 6170.786645,
+      "label": "Overall"
+     },
+     "highlight": [
+      "Electronics"
+     ],
+     "horizontal": false
+    },
+    "evidence": {
+     "p_value": 4.63e-230,
+     "rows": 1364,
+     "where": "for Electronics (product category)",
+     "check": "segment_gap:avg_value:Category"
+    }
+   },
+   {
+    "id": "f7",
+    "kind": "segment_gap",
+    "title": "Return rate is 9.1% for Fashion (product category), compared with 5.0% for everything else.",
+    "explanation": "Based on 1,433 order lines; the difference is too big to be chance.",
+    "action": "Look into why return rate differs for Fashion (product category), and what can be fixed.",
+    "metric": "Returned",
+    "dimension": "Category",
+    "segment": "Fashion",
+    "facts": {
+     "value": {
+      "id": "f7.value",
+      "value": 0.09071877180739707,
+      "display": "9.1%",
+      "format": "rate",
+      "label": "Returned for Fashion (product category)"
+     },
+     "other": {
+      "id": "f7.other",
+      "value": 0.04950702748059576,
+      "display": "5.0%",
+      "format": "rate",
+      "label": "Returned for everything else"
+     },
+     "overall": {
+      "id": "f7.overall",
+      "value": 0.059032258064516126,
+      "display": "5.9%",
+      "format": "rate",
+      "label": "Returned overall"
+     },
+     "rows": {
+      "id": "f7.rows",
+      "value": 1433.0,
+      "display": "1,433",
+      "format": "count",
+      "label": "Number of order lines for Fashion (product category)"
+     }
+    },
+    "impact": 0.4095,
+    "confidence": "high",
+    "chart": {
+     "type": "bar",
+     "title": "Return rate by product category",
+     "x": "x",
+     "y": "value",
+     "series": null,
+     "x_label": "Product category",
+     "y_label": "Returned",
+     "y_format": "rate",
+     "unit": null,
+     "data": [
+      {
+       "x": "Fashion",
+       "value": 0.090719,
+       "rows": 1433
+      },
+      {
+       "x": "Sports",
+       "value": 0.061386,
+       "rows": 505
+      },
+      {
+       "x": "Beauty",
+       "value": 0.057143,
+       "rows": 875
+      },
+      {
+       "x": "Electronics",
+       "value": 0.04912,
+       "rows": 1364
+      },
+      {
+       "x": "Home & Kitchen",
+       "value": 0.045815,
+       "rows": 1135
+      },
+      {
+       "x": "Grocery",
+       "value": 0.040541,
+       "rows": 888
+      }
+     ],
+     "reference": {
+      "value": 0.059032,
+      "label": "Overall"
+     },
+     "highlight": [
+      "Fashion"
+     ],
+     "horizontal": false
+    },
+    "evidence": {
+     "p_value": 6.47e-09,
+     "rows": 1433,
+     "where": "for Fashion (product category)",
+     "check": "segment_gap:Returned:Category"
+    }
+   },
+   {
+    "id": "f8",
+    "kind": "risk_group",
+    "title": "Return rate is 14.4% for order lines in Kolkata and in Marketplace (sales channel), against 5.9% overall.",
+    "explanation": "This combination stands out more than either part does on its own (118 order lines).",
+    "action": "Look into order lines in Kolkata and in Marketplace (sales channel) first: it is where return rate is highest.",
+    "metric": "Returned",
+    "dimension": "City + Channel",
+    "segment": "Kolkata + Marketplace",
+    "facts": {
+     "value": {
+      "id": "f8.value",
+      "value": 0.1440677966101695,
+      "display": "14.4%",
+      "format": "rate",
+      "label": "Returned for Kolkata and Marketplace"
+     },
+     "overall": {
+      "id": "f8.overall",
+      "value": 0.059032258064516126,
+      "display": "5.9%",
+      "format": "rate",
+      "label": "Returned overall"
+     },
+     "rows": {
+      "id": "f8.rows",
+      "value": 118.0,
+      "display": "118",
+      "format": "count",
+      "label": "Number of order lines"
+     },
+     "lift": {
+      "id": "f8.lift",
+      "value": 2.4404927294618877,
+      "display": "2.4×",
+      "format": "ratio",
+      "label": "Times the average"
+     }
+    },
+    "impact": 0.2876,
+    "confidence": "high",
+    "chart": {
+     "type": "bar",
+     "title": "Return rate by city and sales channel",
+     "x": "x",
+     "y": "value",
+     "series": null,
+     "x_label": "City · Sales channel",
+     "y_label": "Returned",
+     "y_format": "rate",
+     "unit": null,
+     "data": [
+      {
+       "x": "Kolkata · Marketplace",
+       "value": 0.144068,
+       "rows": 118
+      },
+      {
+       "x": "Mumbai · Marketplace",
+       "value": 0.099678,
+       "rows": 311
+      },
+      {
+       "x": "Ahmedabad · Website",
+       "value": 0.082759,
+       "rows": 145
+      },
+      {
+       "x": "Hyderabad · Marketplace",
+       "value": 0.076923,
+       "rows": 169
+      },
+      {
+       "x": "Bengaluru · Marketplace",
+       "value": 0.07197,
+       "rows": 264
+      },
+      {
+       "x": "Delhi · Marketplace",
+       "value": 0.070922,
+       "rows": 282
+      },
+      {
+       "x": "Chennai · Marketplace",
+       "value": 0.065789,
+       "rows": 152
+      },
+      {
+       "x": "Chennai · Website",
+       "value": 0.064039,
+       "rows": 203
+      },
+      {
+       "x": "Delhi · Website",
+       "value": 0.063444,
+       "rows": 331
+      },
+      {
+       "x": "Pune · Mobile App",
+       "value": 0.063218,
+       "rows": 174
+      },
+      {
+       "x": "Hyderabad · Website",
+       "value": 0.063025,
+       "rows": 238
+      },
+      {
+       "x": "Pune · Marketplace",
+       "value": 0.05988,
+       "rows": 167
+      }
+     ],
+     "reference": {
+      "value": 0.059032,
+      "label": "Overall"
+     },
+     "highlight": [
+      "Kolkata · Marketplace"
+     ],
+     "horizontal": true
+    },
+    "evidence": {
+     "p_value": 7.59e-05,
+     "rows": 118,
+     "check": "risk_group:Returned:City:Channel:Kolkata:Marketplace"
+    }
+   },
+   {
+    "id": "f9",
+    "kind": "concentration",
+    "title": "The top 3 of 12 city groups (Mumbai, Bengaluru, Delhi) bring 63% of revenue.",
+    "explanation": "A large share depends on a few groups, which is a strength and a risk.",
+    "action": "Protect the top city groups, and test growth in the next ones.",
+    "metric": "Revenue",
+    "dimension": "City",
+    "segment": null,
+    "facts": {
+     "share": {
+      "id": "f9.share",
+      "value": 62.79386683099,
+      "display": "63%",
+      "format": "percent",
+      "label": "Share of revenue"
+     },
+     "top_n": {
+      "id": "f9.top_n",
+      "value": 3.0,
+      "display": "3",
+      "format": "count",
+      "label": "Number of top city groups"
+     },
+     "groups": {
+      "id": "f9.groups",
+      "value": 12.0,
+      "display": "12",
+      "format": "count",
+      "label": "Number of city groups"
+     },
+     "names": {
+      "id": "f9.names",
+      "value": null,
+      "display": "Mumbai, Bengaluru, Delhi",
+      "format": "text",
+      "label": "Top groups"
+     }
+    },
+    "impact": 0.7042,
+    "confidence": "high",
+    "chart": {
+     "type": "bar",
+     "title": "Revenue by city",
+     "x": "x",
+     "y": "value",
+     "series": null,
+     "x_label": "City",
+     "y_label": "Revenue",
+     "y_format": "money",
+     "unit": "₹",
+     "data": [
+      {
+       "x": "Mumbai",
+       "value": 11317959.6,
+       "rows": 1164
+      },
+      {
+       "x": "Bengaluru",
+       "value": 6684455.95,
+       "rows": 1020
+      },
+      {
+       "x": "Delhi",
+       "value": 6021812.85,
+       "rows": 1058
+      },
+      {
+       "x": "Hyderabad",
+       "value": 3294543.95,
+       "rows": 695
+      },
+      {
+       "x": "Pune",
+       "value": 3017679.6,
+       "rows": 615
+      },
+      {
+       "x": "Chennai",
+       "value": 2904317.75,
+       "rows": 623
+      },
+      {
+       "x": "Kolkata",
+       "value": 2404925.25,
+       "rows": 498
+      },
+      {
+       "x": "Ahmedabad",
+       "value": 1942277.0,
+       "rows": 437
+      },
+      {
+       "x": "Bangalore",
+       "value": 292272.9,
+       "rows": 33
+      },
+      {
+       "x": "Bombay",
+       "value": 217022.1,
+       "rows": 27
+      },
+      {
+       "x": "New Delhi",
+       "value": 131562.6,
+       "rows": 24
+      },
+      {
+       "x": "Unknown",
+       "value": 30047.65,
+       "rows": 6
+      }
+     ],
+     "reference": null,
+     "highlight": [
+      "Mumbai",
+      "Bengaluru",
+      "Delhi"
+     ],
+     "horizontal": true
+    },
+    "evidence": {
+     "more": true,
+     "check": "concentration:City"
+    }
+   },
+   {
+    "id": "f10",
+    "kind": "concentration",
+    "title": "The top 4 of 30 product groups (Smartwatch, Tablet, Wireless Earbuds, Bluetooth Speaker) bring 51% of revenue.",
+    "explanation": "A large share depends on a few groups, which is a strength and a risk.",
+    "action": "Protect the top product groups, and test growth in the next ones.",
+    "metric": "Revenue",
+    "dimension": "Product",
+    "segment": null,
+    "facts": {
+     "share": {
+      "id": "f10.share",
+      "value": 50.719296331048625,
+      "display": "51%",
+      "format": "percent",
+      "label": "Share of revenue"
+     },
+     "top_n": {
+      "id": "f10.top_n",
+      "value": 4.0,
+      "display": "4",
+      "format": "count",
+      "label": "Number of top product groups"
+     },
+     "groups": {
+      "id": "f10.groups",
+      "value": 30.0,
+      "display": "30",
+      "format": "count",
+      "label": "Number of product groups"
+     },
+     "names": {
+      "id": "f10.names",
+      "value": null,
+      "display": "Smartwatch, Tablet, Wireless Earbuds, Bluetooth Speaker",
+      "format": "text",
+      "label": "Top groups"
+     }
+    },
+    "impact": 0.7004,
+    "confidence": "high",
+    "chart": {
+     "type": "bar",
+     "title": "Revenue by product",
+     "x": "x",
+     "y": "value",
+     "series": null,
+     "x_label": "Product",
+     "y_label": "Revenue",
+     "y_format": "money",
+     "unit": "₹",
+     "data": [
+      {
+       "x": "Smartwatch",
+       "value": 5132107.6,
+       "rows": 283
+      },
+      {
+       "x": "Tablet",
+       "value": 4806343.6,
+       "rows": 267
+      },
+      {
+       "x": "Wireless Earbuds",
+       "value": 4786815.2,
+       "rows": 280
+      },
+      {
+       "x": "Bluetooth Speaker",
+       "value": 4679366.9,
+       "rows": 269
+      },
+      {
+       "x": "Power Bank",
+       "value": 4610559.35,
+       "rows": 265
+      },
+      {
+       "x": "Water Purifier",
+       "value": 1216007.95,
+       "rows": 234
+      },
+      {
+       "x": "Bedsheet Set",
+       "value": 1177023.7,
+       "rows": 242
+      },
+      {
+       "x": "Air Fryer",
+       "value": 1056555.6,
+       "rows": 231
+      },
+      {
+       "x": "Silk Saree",
+       "value": 1010254.0,
+       "rows": 281
+      },
+      {
+       "x": "Running Shoes",
+       "value": 981067.1,
+       "rows": 290
+      },
+      {
+       "x": "Leather Wallet",
+       "value": 977590.4,
+       "rows": 285
+      },
+      {
+       "x": "Non-stick Pan Set",
+       "value": 967863.8,
+       "rows": 223
+      }
+     ],
+     "reference": null,
+     "highlight": [
+      "Smartwatch",
+      "Tablet",
+      "Wireless Earbuds",
+      "Bluetooth Speaker"
+     ],
+     "horizontal": true
+    },
+    "evidence": {
+     "more": true,
+     "check": "concentration:Product"
+    }
+   },
+   {
+    "id": "f11",
+    "kind": "segment_gap",
+    "title": "Return rate is 8.0% for Marketplace (sales channel), compared with 5.2% for everything else.",
+    "explanation": "Based on 1,597 order lines; the difference is too big to be chance.",
+    "action": "Look into why return rate differs for Marketplace (sales channel), and what can be fixed.",
+    "metric": "Returned",
+    "dimension": "Channel",
+    "segment": "Marketplace",
+    "facts": {
+     "value": {
+      "id": "f11.value",
+      "value": 0.07952410770194114,
+      "display": "8.0%",
+      "format": "rate",
+      "label": "Returned for Marketplace (sales channel)"
+     },
+     "other": {
+      "id": "f11.other",
+      "value": 0.051922659135346515,
+      "display": "5.2%",
+      "format": "rate",
+      "label": "Returned for everything else"
+     },
+     "overall": {
+      "id": "f11.overall",
+      "value": 0.059032258064516126,
+      "display": "5.9%",
+      "format": "rate",
+      "label": "Returned overall"
+     },
+     "rows": {
+      "id": "f11.rows",
+      "value": 1597.0,
+      "display": "1,597",
+      "format": "count",
+      "label": "Number of order lines for Marketplace (sales channel)"
+     }
+    },
+    "impact": 0.338,
+    "confidence": "high",
+    "chart": {
+     "type": "bar",
+     "title": "Return rate by sales channel",
+     "x": "x",
+     "y": "value",
+     "series": null,
+     "x_label": "Sales channel",
+     "y_label": "Returned",
+     "y_format": "rate",
+     "unit": null,
+     "data": [
+      {
+       "x": "Marketplace",
+       "value": 0.079524,
+       "rows": 1597
+      },
+      {
+       "x": "Website",
+       "value": 0.060409,
+       "rows": 2003
+      },
+      {
+       "x": "Mobile App",
+       "value": 0.046943,
+       "rows": 1832
+      },
+      {
+       "x": "Store",
+       "value": 0.041667,
+       "rows": 768
+      }
+     ],
+     "reference": {
+      "value": 0.059032,
+      "label": "Overall"
+     },
+     "highlight": [
+      "Marketplace"
+     ],
+     "horizontal": false
+    },
+    "evidence": {
+     "p_value": 5.52e-05,
+     "rows": 1597,
+     "where": "for Marketplace (sales channel)",
+     "more": true,
+     "check": "segment_gap:Returned:Channel"
+    }
+   },
+   {
+    "id": "f12",
+    "kind": "segment_gap",
+    "title": "Unit price is ₹12,695 for Electronics (product category), compared with ₹2,108 for everything else.",
+    "explanation": "Based on 1,364 order lines; the difference is too big to be chance.",
+    "action": "Learn what works for Electronics (product category) and apply it elsewhere.",
+    "metric": "Unit Price",
+    "dimension": "Category",
+    "segment": "Electronics",
+    "facts": {
+     "value": {
+      "id": "f12.value",
+      "value": 12695.113152094049,
+      "display": "₹12,695",
+      "format": "money",
+      "label": "Unit price for Electronics (product category)"
+     },
+     "other": {
+      "id": "f12.other",
+      "value": 2107.6084075377926,
+      "display": "₹2,108",
+      "format": "money",
+      "label": "Unit price for everything else"
+     },
+     "overall": {
+      "id": "f12.overall",
+      "value": 4435.491114701131,
+      "display": "₹4,435",
+      "format": "money",
+      "label": "Unit price overall"
+     },
+     "rows": {
+      "id": "f12.rows",
+      "value": 1364.0,
+      "display": "1,364",
+      "format": "count",
+      "label": "Number of order lines for Electronics (product category)"
+     }
+    },
+    "impact": 0.304,
+    "confidence": "high",
+    "chart": {
+     "type": "bar",
+     "title": "Unit price by product category",
+     "x": "x",
+     "y": "value",
+     "series": null,
+     "x_label": "Product category",
+     "y_label": "Unit price",
+     "y_format": "money",
+     "unit": "₹",
+     "data": [
+      {
+       "x": "Electronics",
+       "value": 12695.113152,
+       "rows": 1364
+      },
+      {
+       "x": "Home & Kitchen",
+       "value": 3404.788546,
+       "rows": 1135
+      },
+      {
+       "x": "Sports",
+       "value": 3049.950495,
+       "rows": 505
+      },
+      {
+       "x": "Fashion",
+       "value": 2323.86014,
+       "rows": 1433
+      },
+      {
+       "x": "Beauty",
+       "value": 1007.84307,
+       "rows": 875
+      },
+      {
+       "x": "Grocery",
+       "value": 643.356659,
+       "rows": 888
+      }
+     ],
+     "reference": {
+      "value": 4435.491115,
+      "label": "Overall"
+     },
+     "highlight": [
+      "Electronics"
+     ],
+     "horizontal": false
+    },
+    "evidence": {
+     "p_value": 0.0,
+     "rows": 1364,
+     "where": "for Electronics (product category)",
+     "more": true,
+     "check": "segment_gap:Unit Price:Category"
+    }
+   },
+   {
+    "id": "f13",
+    "kind": "segment_gap",
+    "title": "Average order line value is ₹18,135 for Smartwatch (product), compared with ₹5,599 for everything else.",
+    "explanation": "Based on 283 order lines; the difference is too big to be chance.",
+    "action": "Learn what works for Smartwatch (product) and apply it elsewhere.",
+    "metric": "avg_value",
+    "dimension": "Product",
+    "segment": "Smartwatch",
+    "facts": {
+     "value": {
+      "id": "f13.value",
+      "value": 18134.655830388692,
+      "display": "₹18,135",
+      "format": "money",
+      "label": "Average order line value for Smartwatch (product)"
+     },
+     "other": {
+      "id": "f13.other",
+      "value": 5598.575223931045,
+      "display": "₹5,599",
+      "format": "money",
+      "label": "Average order line value for everything else"
+     },
+     "overall": {
+      "id": "f13.overall",
+      "value": 6170.78664516129,
+      "display": "₹6,171",
+      "format": "money",
+      "label": "Average order line value overall"
+     },
+     "rows": {
+      "id": "f13.rows",
+      "value": 283.0,
+      "display": "283",
+      "format": "count",
+      "label": "Number of order lines for Smartwatch (product)"
+     }
+    },
+    "impact": 0.2759,
+    "confidence": "high",
+    "chart": {
+     "type": "bar",
+     "title": "Average order line value by product",
+     "x": "x",
+     "y": "value",
+     "series": null,
+     "x_label": "Product",
+     "y_label": "Average order line value",
+     "y_format": "money",
+     "unit": "₹",
+     "data": [
+      {
+       "x": "Smartwatch",
+       "value": 18134.65583,
+       "rows": 283
+      },
+      {
+       "x": "Tablet",
+       "value": 18001.286891,
+       "rows": 267
+      },
+      {
+       "x": "Power Bank",
+       "value": 17398.33717,
+       "rows": 265
+      },
+      {
+       "x": "Bluetooth Speaker",
+       "value": 17395.415985,
+       "rows": 269
+      },
+      {
+       "x": "Wireless Earbuds",
+       "value": 17095.768571,
+       "rows": 280
+      },
+      {
+       "x": "Water Purifier",
+       "value": 5196.615171,
+       "rows": 234
+      },
+      {
+       "x": "Bedsheet Set",
+       "value": 4863.734298,
+       "rows": 242
+      },
+      {
+       "x": "Air Fryer",
+       "value": 4573.833766,
+       "rows": 231
+      },
+      {
+       "x": "Mixer Grinder",
+       "value": 4498.952195,
+       "rows": 205
+      },
+      {
+       "x": "Non-stick Pan Set",
+       "value": 4340.196413,
+       "rows": 223
+      },
+      {
+       "x": "Badminton Racket",
+       "value": 4296.679444,
+       "rows": 90
+      },
+      {
+       "x": "Yoga Mat",
+       "value": 4283.108511,
+       "rows": 94
+      }
+     ],
+     "reference": {
+      "value": 6170.786645,
+      "label": "Overall"
+     },
+     "highlight": [
+      "Smartwatch"
+     ],
+     "horizontal": true
+    },
+    "evidence": {
+     "p_value": 3.61e-37,
+     "rows": 283,
+     "where": "for Smartwatch (product)",
+     "more": true,
+     "check": "segment_gap:avg_value:Product"
+    }
+   },
+   {
+    "id": "f14",
+    "kind": "segment_gap",
+    "title": "Average order line value is ₹9,723 in Mumbai, compared with ₹5,350 for everything else.",
+    "explanation": "Based on 1,164 order lines; the difference is too big to be chance.",
+    "action": "Learn what works in Mumbai and apply it elsewhere.",
+    "metric": "avg_value",
+    "dimension": "City",
+    "segment": "Mumbai",
+    "facts": {
+     "value": {
+      "id": "f14.value",
+      "value": 9723.332989690722,
+      "display": "₹9,723",
+      "format": "money",
+      "label": "Average order line value in Mumbai"
+     },
+     "other": {
+      "id": "f14.other",
+      "value": 5350.073548707753,
+      "display": "₹5,350",
+      "format": "money",
+      "label": "Average order line value for everything else"
+     },
+     "overall": {
+      "id": "f14.overall",
+      "value": 6171.913069099128,
+      "display": "₹6,172",
+      "format": "money",
+      "label": "Average order line value overall"
+     },
+     "rows": {
+      "id": "f14.rows",
+      "value": 1164.0,
+      "display": "1,164",
+      "format": "count",
+      "label": "Number of order lines in Mumbai"
+     }
+    },
+    "impact": 0.2696,
+    "confidence": "high",
+    "chart": {
+     "type": "bar",
+     "title": "Average order line value by city",
+     "x": "x",
+     "y": "value",
+     "series": null,
+     "x_label": "City",
+     "y_label": "Average order line value",
+     "y_format": "money",
+     "unit": "₹",
+     "data": [
+      {
+       "x": "Mumbai",
+       "value": 9723.33299,
+       "rows": 1164
+      },
+      {
+       "x": "Bangalore",
+       "value": 8856.754545,
+       "rows": 33
+      },
+      {
+       "x": "Bombay",
+       "value": 8037.855556,
+       "rows": 27
+      },
+      {
+       "x": "Bengaluru",
+       "value": 6553.388186,
+       "rows": 1020
+      },
+      {
+       "x": "Delhi",
+       "value": 5691.694565,
+       "rows": 1058
+      },
+      {
+       "x": "New Delhi",
+       "value": 5481.775,
+       "rows": 24
+      },
+      {
+       "x": "Pune",
+       "value": 4906.796098,
+       "rows": 615
+      },
+      {
+       "x": "Kolkata",
+       "value": 4829.167169,
+       "rows": 498
+      },
+      {
+       "x": "Hyderabad",
+       "value": 4740.351007,
+       "rows": 695
+      },
+      {
+       "x": "Chennai",
+       "value": 4661.826244,
+       "rows": 623
+      },
+      {
+       "x": "Ahmedabad",
+       "value": 4444.569794,
+       "rows": 437
+      }
+     ],
+     "reference": {
+      "value": 6171.913069,
+      "label": "Overall"
+     },
+     "highlight": [
+      "Mumbai"
+     ],
+     "horizontal": true
+    },
+    "evidence": {
+     "p_value": 8.67e-26,
+     "rows": 1164,
+     "where": "in Mumbai",
+     "more": true,
+     "check": "segment_gap:avg_value:City"
+    }
+   },
+   {
+    "id": "f15",
+    "kind": "segment_gap",
+    "title": "Return rate is 10.0% for Running Shoes (product), compared with 5.7% for everything else.",
+    "explanation": "Based on 290 order lines; the difference is too big to be chance.",
+    "action": "Look into why return rate differs for Running Shoes (product), and what can be fixed.",
+    "metric": "Returned",
+    "dimension": "Product",
+    "segment": "Running Shoes",
+    "facts": {
+     "value": {
+      "id": "f15.value",
+      "value": 0.1,
+      "display": "10.0%",
+      "format": "rate",
+      "label": "Returned for Running Shoes (product)"
+     },
+     "other": {
+      "id": "f15.other",
+      "value": 0.05702199661590524,
+      "display": "5.7%",
+      "format": "rate",
+      "label": "Returned for everything else"
+     },
+     "overall": {
+      "id": "f15.overall",
+      "value": 0.059032258064516126,
+      "display": "5.9%",
+      "format": "rate",
+      "label": "Returned overall"
+     },
+     "rows": {
+      "id": "f15.rows",
+      "value": 290.0,
+      "display": "290",
+      "format": "count",
+      "label": "Number of order lines for Running Shoes (product)"
+     }
+    },
+    "impact": 0.2413,
+    "confidence": "high",
+    "chart": {
+     "type": "bar",
+     "title": "Return rate by product",
+     "x": "x",
+     "y": "value",
+     "series": null,
+     "x_label": "Product",
+     "y_label": "Returned",
+     "y_format": "rate",
+     "unit": null,
+     "data": [
+      {
+       "x": "Badminton Racket",
+       "value": 0.1,
+       "rows": 90
+      },
+      {
+       "x": "Running Shoes",
+       "value": 0.1,
+       "rows": 290
+      },
+      {
+       "x": "Leather Wallet",
+       "value": 0.098246,
+       "rows": 285
+      },
+      {
+       "x": "Cotton Kurta",
+       "value": 0.095941,
+       "rows": 271
+      },
+      {
+       "x": "Dumbbell Set",
+       "value": 0.088235,
+       "rows": 102
+      },
+      {
+       "x": "Silk Saree",
+       "value": 0.081851,
+       "rows": 281
+      },
+      {
+       "x": "Denim Jeans",
+       "value": 0.078431,
+       "rows": 306
+      },
+      {
+       "x": "Tablet",
+       "value": 0.071161,
+       "rows": 267
+      },
+      {
+       "x": "Bluetooth Speaker",
+       "value": 0.066914,
+       "rows": 269
+      },
+      {
+       "x": "Lipstick Set",
+       "value": 0.066298,
+       "rows": 181
+      },
+      {
+       "x": "Hair Oil",
+       "value": 0.061728,
+       "rows": 162
+      },
+      {
+       "x": "Face Serum",
+       "value": 0.05914,
+       "rows": 186
+      }
+     ],
+     "reference": {
+      "value": 0.059032,
+      "label": "Overall"
+     },
+     "highlight": [
+      "Running Shoes"
+     ],
+     "horizontal": true
+    },
+    "evidence": {
+     "p_value": 0.00243,
+     "rows": 290,
+     "where": "for Running Shoes (product)",
+     "more": true,
+     "check": "segment_gap:Returned:Product"
+    }
+   },
+   {
+    "id": "f16",
+    "kind": "segment_gap",
+    "title": "Unit price is ₹12,484 for Smartwatch (product), compared with ₹4,050 for everything else.",
+    "explanation": "Based on 283 order lines; the difference is too big to be chance.",
+    "action": "Learn what works for Smartwatch (product) and apply it elsewhere.",
+    "metric": "Unit Price",
+    "dimension": "Product",
+    "segment": "Smartwatch",
+    "facts": {
+     "value": {
+      "id": "f16.value",
+      "value": 12484.053003533569,
+      "display": "₹12,484",
+      "format": "money",
+      "label": "Unit price for Smartwatch (product)"
+     },
+     "other": {
+      "id": "f16.other",
+      "value": 4049.8904689351616,
+      "display": "₹4,050",
+      "format": "money",
+      "label": "Unit price for everything else"
+     },
+     "overall": {
+      "id": "f16.overall",
+      "value": 4435.491114701131,
+      "display": "₹4,435",
+      "format": "money",
+      "label": "Unit price overall"
+     },
+     "rows": {
+      "id": "f16.rows",
+      "value": 283.0,
+      "display": "283",
+      "format": "count",
+      "label": "Number of order lines for Smartwatch (product)"
+     }
+    },
+    "impact": 0.1897,
+    "confidence": "high",
+    "chart": {
+     "type": "bar",
+     "title": "Unit price by product",
+     "x": "x",
+     "y": "value",
+     "series": null,
+     "x_label": "Product",
+     "y_label": "Unit price",
+     "y_format": "money",
+     "unit": "₹",
+     "data": [
+      {
+       "x": "Bluetooth Speaker",
+       "value": 12989.037175,
+       "rows": 269
+      },
+      {
+       "x": "Tablet",
+       "value": 12890.616541,
+       "rows": 267
+      },
+      {
+       "x": "Wireless Earbuds",
+       "value": 12656.526882,
+       "rows": 280
+      },
+      {
+       "x": "Smartwatch",
+       "value": 12484.053004,
+       "rows": 283
+      },
+      {
+       "x": "Power Bank",
+       "value": 12465.666667,
+       "rows": 265
+      },
+      {
+       "x": "Water Purifier",
+       "value": 3649.0,
+       "rows": 234
+      },
+      {
+       "x": "Non-stick Pan Set",
+       "value": 3395.32287,
+       "rows": 223
+      },
+      {
+       "x": "Bedsheet Set",
+       "value": 3377.884298,
+       "rows": 242
+      },
+      {
+       "x": "Mixer Grinder",
+       "value": 3356.463415,
+       "rows": 205
+      },
+      {
+       "x": "Air Fryer",
+       "value": 3237.614719,
+       "rows": 231
+      },
+      {
+       "x": "Yoga Mat",
+       "value": 3224.851064,
+       "rows": 94
+      },
+      {
+       "x": "Dumbbell Set",
+       "value": 3139.882353,
+       "rows": 102
+      }
+     ],
+     "reference": {
+      "value": 4435.491115,
+      "label": "Overall"
+     },
+     "highlight": [
+      "Smartwatch"
+     ],
+     "horizontal": true
+    },
+    "evidence": {
+     "p_value": 8.85e-71,
+     "rows": 283,
+     "where": "for Smartwatch (product)",
+     "more": true,
+     "check": "segment_gap:Unit Price:Product"
+    }
+   },
+   {
+    "id": "f17",
+    "kind": "segment_gap",
+    "title": "Unit price is ₹6,844 in Mumbai, compared with ₹3,878 for everything else.",
+    "explanation": "Based on 1,164 order lines; the difference is too big to be chance.",
+    "action": "Learn what works in Mumbai and apply it elsewhere.",
+    "metric": "Unit Price",
+    "dimension": "City",
+    "segment": "Mumbai",
+    "facts": {
+     "value": {
+      "id": "f17.value",
+      "value": 6844.26678141136,
+      "display": "₹6,844",
+      "format": "money",
+      "label": "Unit price in Mumbai"
+     },
+     "other": {
+      "id": "f17.other",
+      "value": 3877.9665471923536,
+      "display": "₹3,878",
+      "format": "money",
+      "label": "Unit price for everything else"
+     },
+     "overall": {
+      "id": "f17.overall",
+      "value": 4435.34702457956,
+      "display": "₹4,435",
+      "format": "money",
+      "label": "Unit price overall"
+     },
+     "rows": {
+      "id": "f17.rows",
+      "value": 1164.0,
+      "display": "1,164",
+      "format": "count",
+      "label": "Number of order lines in Mumbai"
+     }
+    },
+    "impact": 0.1793,
+    "confidence": "high",
+    "chart": {
+     "type": "bar",
+     "title": "Unit price by city",
+     "x": "x",
+     "y": "value",
+     "series": null,
+     "x_label": "City",
+     "y_label": "Unit price",
+     "y_format": "money",
+     "unit": "₹",
+     "data": [
+      {
+       "x": "Mumbai",
+       "value": 6844.266781,
+       "rows": 1164
+      },
+      {
+       "x": "Bombay",
+       "value": 6125.296296,
+       "rows": 27
+      },
+      {
+       "x": "Bangalore",
+       "value": 5558.393939,
+       "rows": 33
+      },
+      {
+       "x": "Bengaluru",
+       "value": 4841.313725,
+       "rows": 1020
+      },
+      {
+       "x": "Delhi",
+       "value": 4206.672658,
+       "rows": 1058
+      },
+      {
+       "x": "Pune",
+       "value": 3571.910569,
+       "rows": 615
+      },
+      {
+       "x": "Hyderabad",
+       "value": 3406.138728,
+       "rows": 695
+      },
+      {
+       "x": "Chennai",
+       "value": 3395.109325,
+       "rows": 623
+      },
+      {
+       "x": "Kolkata",
+       "value": 3316.353535,
+       "rows": 498
+      },
+      {
+       "x": "Ahmedabad",
+       "value": 3132.157895,
+       "rows": 437
+      },
+      {
+       "x": "New Delhi",
+       "value": 2744.416667,
+       "rows": 24
+      }
+     ],
+     "reference": {
+      "value": 4435.347025,
+      "label": "Overall"
+     },
+     "highlight": [
+      "Mumbai"
+     ],
+     "horizontal": true
+    },
+    "evidence": {
+     "p_value": 2.26e-32,
+     "rows": 1164,
+     "where": "in Mumbai",
+     "more": true,
+     "check": "segment_gap:Unit Price:City"
+    }
+   }
+  ],
+  "drivers": null,
+  "dashboard": {
+   "kpis": [
+    {
+     "type": "kpi",
+     "title": "Revenue",
+     "x": null,
+     "y": null,
+     "series": null,
+     "x_label": null,
+     "y_label": null,
+     "y_format": "money",
+     "unit": "₹",
+     "data": [
+      {
+       "x": "2024-01-01",
+       "value": 1353432.9
+      },
+      {
+       "x": "2024-02-01",
+       "value": 1256494.15
+      },
+      {
+       "x": "2024-03-01",
+       "value": 1338151.7
+      },
+      {
+       "x": "2024-04-01",
+       "value": 1497367.85
+      },
+      {
+       "x": "2024-05-01",
+       "value": 1731895.5
+      },
+      {
+       "x": "2024-06-01",
+       "value": 1180452.2
+      },
+      {
+       "x": "2024-07-01",
+       "value": 1509355.45
+      },
+      {
+       "x": "2024-08-01",
+       "value": 1673418.65
+      },
+      {
+       "x": "2024-09-01",
+       "value": 1568214.45
+      },
+      {
+       "x": "2024-10-01",
+       "value": 1883134.9
+      },
+      {
+       "x": "2024-11-01",
+       "value": 2294691.7
+      },
+      {
+       "x": "2024-12-01",
+       "value": 1378553.5
+      },
+      {
+       "x": "2025-01-01",
+       "value": 1515569.45
+      },
+      {
+       "x": "2025-02-01",
+       "value": 1462554.35
+      },
+      {
+       "x": "2025-03-01",
+       "value": 707410.0
+      },
+      {
+       "x": "2025-04-01",
+       "value": 2137445.7
+      },
+      {
+       "x": "2025-05-01",
+       "value": 1476146.4
+      },
+      {
+       "x": "2025-06-01",
+       "value": 1384466.2
+      },
+      {
+       "x": "2025-07-01",
+       "value": 1621371.55
+      },
+      {
+       "x": "2025-08-01",
+       "value": 1817062.75
+      },
+      {
+       "x": "2025-09-01",
+       "value": 1567929.85
+      },
+      {
+       "x": "2025-10-01",
+       "value": 2264373.35
+      },
+      {
+       "x": "2025-11-01",
+       "value": 2005346.5
+      },
+      {
+       "x": "2025-12-01",
+       "value": 1634038.15
+      }
+     ],
+     "reference": {
+      "value": 38258877.2,
+      "display": "₹3.83 Cr",
+      "change": "up 18.5% vs December 2024",
+      "delta": {
+       "direction": "up",
+       "size": "18.5%",
+       "latest": "December 2025",
+       "compared_with": "December 2024",
+       "good": true
+      }
+     },
+     "highlight": [],
+     "horizontal": false
+    },
+    {
+     "type": "kpi",
+     "title": "Order lines",
+     "x": null,
+     "y": null,
+     "series": null,
+     "x_label": null,
+     "y_label": null,
+     "y_format": "count",
+     "unit": null,
+     "data": [
+      {
+       "x": "2024-01-01",
+       "value": 200.0
+      },
+      {
+       "x": "2024-02-01",
+       "value": 205.0
+      },
+      {
+       "x": "2024-03-01",
+       "value": 253.0
+      },
+      {
+       "x": "2024-04-01",
+       "value": 221.0
+      },
+      {
+       "x": "2024-05-01",
+       "value": 239.0
+      },
+      {
+       "x": "2024-06-01",
+       "value": 207.0
+      },
+      {
+       "x": "2024-07-01",
+       "value": 258.0
+      },
+      {
+       "x": "2024-08-01",
+       "value": 255.0
+      },
+      {
+       "x": "2024-09-01",
+       "value": 222.0
+      },
+      {
+       "x": "2024-10-01",
+       "value": 300.0
+      },
+      {
+       "x": "2024-11-01",
+       "value": 409.0
+      },
+      {
+       "x": "2024-12-01",
+       "value": 222.0
+      },
+      {
+       "x": "2025-01-01",
+       "value": 229.0
+      },
+      {
+       "x": "2025-02-01",
+       "value": 235.0
+      },
+      {
+       "x": "2025-03-01",
+       "value": 129.0
+      },
+      {
+       "x": "2025-04-01",
+       "value": 292.0
+      },
+      {
+       "x": "2025-05-01",
+       "value": 259.0
+      },
+      {
+       "x": "2025-06-01",
+       "value": 256.0
+      },
+      {
+       "x": "2025-07-01",
+       "value": 271.0
+      },
+      {
+       "x": "2025-08-01",
+       "value": 300.0
+      },
+      {
+       "x": "2025-09-01",
+       "value": 266.0
+      },
+      {
+       "x": "2025-10-01",
+       "value": 344.0
+      },
+      {
+       "x": "2025-11-01",
+       "value": 344.0
+      },
+      {
+       "x": "2025-12-01",
+       "value": 284.0
+      }
+     ],
+     "reference": {
+      "value": 6200.0,
+      "display": "6,200",
+      "change": "up 27.9% vs December 2024",
+      "delta": {
+       "direction": "up",
+       "size": "27.9%",
+       "latest": "December 2025",
+       "compared_with": "December 2024",
+       "good": null
+      }
+     },
+     "highlight": [],
+     "horizontal": false
+    },
+    {
+     "type": "kpi",
+     "title": "Average order line value",
+     "x": null,
+     "y": null,
+     "series": null,
+     "x_label": null,
+     "y_label": null,
+     "y_format": "money",
+     "unit": "₹",
+     "data": [
+      {
+       "x": "2024-01-01",
+       "value": 6767.1645
+      },
+      {
+       "x": "2024-02-01",
+       "value": 6129.239756
+      },
+      {
+       "x": "2024-03-01",
+       "value": 5289.137154
+      },
+      {
+       "x": "2024-04-01",
+       "value": 6775.420136
+      },
+      {
+       "x": "2024-05-01",
+       "value": 7246.424686
+      },
+      {
+       "x": "2024-06-01",
+       "value": 5702.667633
+      },
+      {
+       "x": "2024-07-01",
+       "value": 5850.214922
+      },
+      {
+       "x": "2024-08-01",
+       "value": 6562.426078
+      },
+      {
+       "x": "2024-09-01",
+       "value": 7064.029054
+      },
+      {
+       "x": "2024-10-01",
+       "value": 6277.116333
+      },
+      {
+       "x": "2024-11-01",
+       "value": 5610.493154
+      },
+      {
+       "x": "2024-12-01",
+       "value": 6209.70045
+      },
+      {
+       "x": "2025-01-01",
+       "value": 6618.207205
+      },
+      {
+       "x": "2025-02-01",
+       "value": 6223.635532
+      },
+      {
+       "x": "2025-03-01",
+       "value": 5483.79845
+      },
+      {
+       "x": "2025-04-01",
+       "value": 7320.019521
+      },
+      {
+       "x": "2025-05-01",
+       "value": 5699.40695
+      },
+      {
+       "x": "2025-06-01",
+       "value": 5408.071094
+      },
+      {
+       "x": "2025-07-01",
+       "value": 5982.920849
+      },
+      {
+       "x": "2025-08-01",
+       "value": 6056.875833
+      },
+      {
+       "x": "2025-09-01",
+       "value": 5894.47312
+      },
+      {
+       "x": "2025-10-01",
+       "value": 6582.480669
+      },
+      {
+       "x": "2025-11-01",
+       "value": 5829.49564
+      },
+      {
+       "x": "2025-12-01",
+       "value": 5753.655458
+      }
+     ],
+     "reference": {
+      "value": 6170.786645,
+      "display": "₹6,171",
+      "change": "down 7.3% vs December 2024",
+      "delta": {
+       "direction": "down",
+       "size": "7.3%",
+       "latest": "December 2025",
+       "compared_with": "December 2024",
+       "good": false
+      }
+     },
+     "highlight": [],
+     "horizontal": false
+    },
+    {
+     "type": "kpi",
+     "title": "Return rate",
+     "x": null,
+     "y": null,
+     "series": null,
+     "x_label": null,
+     "y_label": null,
+     "y_format": "rate",
+     "unit": null,
+     "data": [
+      {
+       "x": "2024-01-01",
+       "value": 0.065
+      },
+      {
+       "x": "2024-02-01",
+       "value": 0.039024
+      },
+      {
+       "x": "2024-03-01",
+       "value": 0.067194
+      },
+      {
+       "x": "2024-04-01",
+       "value": 0.072398
+      },
+      {
+       "x": "2024-05-01",
+       "value": 0.087866
+      },
+      {
+       "x": "2024-06-01",
+       "value": 0.033816
+      },
+      {
+       "x": "2024-07-01",
+       "value": 0.062016
+      },
+      {
+       "x": "2024-08-01",
+       "value": 0.058824
+      },
+      {
+       "x": "2024-09-01",
+       "value": 0.031532
+      },
+      {
+       "x": "2024-10-01",
+       "value": 0.08
+      },
+      {
+       "x": "2024-11-01",
+       "value": 0.03912
+      },
+      {
+       "x": "2024-12-01",
+       "value": 0.072072
+      },
+      {
+       "x": "2025-01-01",
+       "value": 0.048035
+      },
+      {
+       "x": "2025-02-01",
+       "value": 0.06383
+      },
+      {
+       "x": "2025-03-01",
+       "value": 0.077519
+      },
+      {
+       "x": "2025-04-01",
+       "value": 0.037671
+      },
+      {
+       "x": "2025-05-01",
+       "value": 0.050193
+      },
+      {
+       "x": "2025-06-01",
+       "value": 0.070312
+      },
+      {
+       "x": "2025-07-01",
+       "value": 0.062731
+      },
+      {
+       "x": "2025-08-01",
+       "value": 0.076667
+      },
+      {
+       "x": "2025-09-01",
+       "value": 0.06015
+      },
+      {
+       "x": "2025-10-01",
+       "value": 0.063953
+      },
+      {
+       "x": "2025-11-01",
+       "value": 0.049419
+      },
+      {
+       "x": "2025-12-01",
+       "value": 0.059859
+      }
+     ],
+     "reference": {
+      "value": 0.059032,
+      "display": "5.9%",
+      "change": "down 1.2 pts vs December 2024",
+      "delta": {
+       "direction": "down",
+       "size": "1.2 pts",
+       "latest": "December 2025",
+       "compared_with": "December 2024",
+       "good": true
+      }
+     },
+     "highlight": [],
+     "horizontal": false
+    }
+   ],
+   "charts": [
+    {
+     "type": "line",
+     "title": "Revenue by month",
+     "x": "x",
+     "y": "value",
+     "series": null,
+     "x_label": "Month",
+     "y_label": "Revenue",
+     "y_format": "money",
+     "unit": "₹",
+     "data": [
+      {
+       "x": "2024-01-01",
+       "label": "Jan 2024",
+       "value": 1353432.9
+      },
+      {
+       "x": "2024-02-01",
+       "label": "Feb 2024",
+       "value": 1256494.15
+      },
+      {
+       "x": "2024-03-01",
+       "label": "Mar 2024",
+       "value": 1338151.7
+      },
+      {
+       "x": "2024-04-01",
+       "label": "Apr 2024",
+       "value": 1497367.85
+      },
+      {
+       "x": "2024-05-01",
+       "label": "May 2024",
+       "value": 1731895.5
+      },
+      {
+       "x": "2024-06-01",
+       "label": "Jun 2024",
+       "value": 1180452.2
+      },
+      {
+       "x": "2024-07-01",
+       "label": "Jul 2024",
+       "value": 1509355.45
+      },
+      {
+       "x": "2024-08-01",
+       "label": "Aug 2024",
+       "value": 1673418.65
+      },
+      {
+       "x": "2024-09-01",
+       "label": "Sep 2024",
+       "value": 1568214.45
+      },
+      {
+       "x": "2024-10-01",
+       "label": "Oct 2024",
+       "value": 1883134.9
+      },
+      {
+       "x": "2024-11-01",
+       "label": "Nov 2024",
+       "value": 2294691.7
+      },
+      {
+       "x": "2024-12-01",
+       "label": "Dec 2024",
+       "value": 1378553.5
+      },
+      {
+       "x": "2025-01-01",
+       "label": "Jan 2025",
+       "value": 1515569.45
+      },
+      {
+       "x": "2025-02-01",
+       "label": "Feb 2025",
+       "value": 1462554.35
+      },
+      {
+       "x": "2025-03-01",
+       "label": "Mar 2025",
+       "value": 707410.0
+      },
+      {
+       "x": "2025-04-01",
+       "label": "Apr 2025",
+       "value": 2137445.7
+      },
+      {
+       "x": "2025-05-01",
+       "label": "May 2025",
+       "value": 1476146.4
+      },
+      {
+       "x": "2025-06-01",
+       "label": "Jun 2025",
+       "value": 1384466.2
+      },
+      {
+       "x": "2025-07-01",
+       "label": "Jul 2025",
+       "value": 1621371.55
+      },
+      {
+       "x": "2025-08-01",
+       "label": "Aug 2025",
+       "value": 1817062.75
+      },
+      {
+       "x": "2025-09-01",
+       "label": "Sep 2025",
+       "value": 1567929.85
+      },
+      {
+       "x": "2025-10-01",
+       "label": "Oct 2025",
+       "value": 2264373.35
+      },
+      {
+       "x": "2025-11-01",
+       "label": "Nov 2025",
+       "value": 2005346.5
+      },
+      {
+       "x": "2025-12-01",
+       "label": "Dec 2025",
+       "value": 1634038.15
+      }
+     ],
+     "reference": null,
+     "highlight": [],
+     "horizontal": false
+    },
+    {
+     "type": "bar",
+     "title": "Revenue by product category",
+     "x": "x",
+     "y": "value",
+     "series": null,
+     "x_label": "Product category",
+     "y_label": "Revenue",
+     "y_format": "money",
+     "unit": "₹",
+     "data": [
+      {
+       "x": "Electronics",
+       "value": 24015192.65,
+       "rows": 1364
+      },
+      {
+       "x": "Home & Kitchen",
+       "value": 5339736.25,
+       "rows": 1135
+      },
+      {
+       "x": "Fashion",
+       "value": 4740862.25,
+       "rows": 1433
+      },
+      {
+       "x": "Sports",
+       "value": 2130051.55,
+       "rows": 505
+      },
+      {
+       "x": "Beauty",
+       "value": 1232010.1,
+       "rows": 875
+      },
+      {
+       "x": "Grocery",
+       "value": 801024.4,
+       "rows": 888
+      }
+     ],
+     "reference": null,
+     "highlight": [],
+     "horizontal": false
+    },
+    {
+     "type": "bar",
+     "title": "Revenue by city",
+     "x": "x",
+     "y": "value",
+     "series": null,
+     "x_label": "City",
+     "y_label": "Revenue",
+     "y_format": "money",
+     "unit": "₹",
+     "data": [
+      {
+       "x": "Mumbai",
+       "value": 11317959.6,
+       "rows": 1164
+      },
+      {
+       "x": "Bengaluru",
+       "value": 6684455.95,
+       "rows": 1020
+      },
+      {
+       "x": "Delhi",
+       "value": 6021812.85,
+       "rows": 1058
+      },
+      {
+       "x": "Hyderabad",
+       "value": 3294543.95,
+       "rows": 695
+      },
+      {
+       "x": "Pune",
+       "value": 3017679.6,
+       "rows": 615
+      },
+      {
+       "x": "Chennai",
+       "value": 2904317.75,
+       "rows": 623
+      },
+      {
+       "x": "Kolkata",
+       "value": 2404925.25,
+       "rows": 498
+      },
+      {
+       "x": "Ahmedabad",
+       "value": 1942277.0,
+       "rows": 437
+      },
+      {
+       "x": "Bangalore",
+       "value": 292272.9,
+       "rows": 33
+      },
+      {
+       "x": "Bombay",
+       "value": 217022.1,
+       "rows": 27
+      },
+      {
+       "x": "New Delhi",
+       "value": 131562.6,
+       "rows": 24
+      }
+     ],
+     "reference": null,
+     "highlight": [],
+     "horizontal": true
+    },
+    {
+     "type": "line",
+     "title": "Share of order lines with a discount by month",
+     "x": "x",
+     "y": "value",
+     "series": null,
+     "x_label": "Month",
+     "y_label": "Share of order lines with a discount",
+     "y_format": "rate",
+     "unit": null,
+     "data": [
+      {
+       "x": "2024-01-01",
+       "label": "Jan 2024",
+       "value": 0.175
+      },
+      {
+       "x": "2024-02-01",
+       "label": "Feb 2024",
+       "value": 0.185366
+      },
+      {
+       "x": "2024-03-01",
+       "label": "Mar 2024",
+       "value": 0.209486
+      },
+      {
+       "x": "2024-04-01",
+       "label": "Apr 2024",
+       "value": 0.271493
+      },
+      {
+       "x": "2024-05-01",
+       "label": "May 2024",
+       "value": 0.209205
+      },
+      {
+       "x": "2024-06-01",
+       "label": "Jun 2024",
+       "value": 0.256039
+      },
+      {
+       "x": "2024-07-01",
+       "label": "Jul 2024",
+       "value": 0.224806
+      },
+      {
+       "x": "2024-08-01",
+       "label": "Aug 2024",
+       "value": 0.258824
+      },
+      {
+       "x": "2024-09-01",
+       "label": "Sep 2024",
+       "value": 0.333333
+      },
+      {
+       "x": "2024-10-01",
+       "label": "Oct 2024",
+       "value": 0.3
+      },
+      {
+       "x": "2024-11-01",
+       "label": "Nov 2024",
+       "value": 0.290954
+      },
+      {
+       "x": "2024-12-01",
+       "label": "Dec 2024",
+       "value": 0.31982
+      },
+      {
+       "x": "2025-01-01",
+       "label": "Jan 2025",
+       "value": 0.358079
+      },
+      {
+       "x": "2025-02-01",
+       "label": "Feb 2025",
+       "value": 0.344681
+      },
+      {
+       "x": "2025-03-01",
+       "label": "Mar 2025",
+       "value": 0.341085
+      },
+      {
+       "x": "2025-04-01",
+       "label": "Apr 2025",
+       "value": 0.393836
+      },
+      {
+       "x": "2025-05-01",
+       "label": "May 2025",
+       "value": 0.393822
+      },
+      {
+       "x": "2025-06-01",
+       "label": "Jun 2025",
+       "value": 0.441406
+      },
+      {
+       "x": "2025-07-01",
+       "label": "Jul 2025",
+       "value": 0.409594
+      },
+      {
+       "x": "2025-08-01",
+       "label": "Aug 2025",
+       "value": 0.42
+      },
+      {
+       "x": "2025-09-01",
+       "label": "Sep 2025",
+       "value": 0.432331
+      },
+      {
+       "x": "2025-10-01",
+       "label": "Oct 2025",
+       "value": 0.43314
+      },
+      {
+       "x": "2025-11-01",
+       "label": "Nov 2025",
+       "value": 0.488372
+      },
+      {
+       "x": "2025-12-01",
+       "label": "Dec 2025",
+       "value": 0.426056
+      }
+     ],
+     "reference": null,
+     "highlight": [],
+     "horizontal": false
+    },
+    {
+     "type": "bar",
+     "title": "Return rate by product category and sales channel",
+     "x": "x",
+     "y": "value",
+     "series": null,
+     "x_label": "Product category · Sales channel",
+     "y_label": "Returned",
+     "y_format": "rate",
+     "unit": null,
+     "data": [
+      {
+       "x": "Fashion · Marketplace",
+       "value": 0.174387,
+       "rows": 367
+      },
+      {
+       "x": "Fashion · Website",
+       "value": 0.082789,
+       "rows": 459
+      },
+      {
+       "x": "Sports · Mobile App",
+       "value": 0.076923,
+       "rows": 143
+      },
+      {
+       "x": "Beauty · Website",
+       "value": 0.063333,
+       "rows": 300
+      },
+      {
+       "x": "Sports · Website",
+       "value": 0.061798,
+       "rows": 178
+      },
+      {
+       "x": "Electronics · Website",
+       "value": 0.059091,
+       "rows": 440
+      },
+      {
+       "x": "Beauty · Mobile App",
+       "value": 0.058091,
+       "rows": 241
+      },
+      {
+       "x": "Electronics · Marketplace",
+       "value": 0.054545,
+       "rows": 330
+      },
+      {
+       "x": "Sports · Marketplace",
+       "value": 0.054264,
+       "rows": 129
+      },
+      {
+       "x": "Beauty · Marketplace",
+       "value": 0.051724,
+       "rows": 232
+      },
+      {
+       "x": "Beauty · Store",
+       "value": 0.04902,
+       "rows": 102
+      },
+      {
+       "x": "Grocery · Marketplace",
+       "value": 0.048246,
+       "rows": 228
+      }
+     ],
+     "reference": {
+      "value": 0.059032,
+      "label": "Overall"
+     },
+     "highlight": [
+      "Fashion · Marketplace"
+     ],
+     "horizontal": true
+    },
+    {
+     "type": "bar",
+     "title": "Average order line value by product category",
+     "x": "x",
+     "y": "value",
+     "series": null,
+     "x_label": "Product category",
+     "y_label": "Average order line value",
+     "y_format": "money",
+     "unit": "₹",
+     "data": [
+      {
+       "x": "Electronics",
+       "value": 17606.446224,
+       "rows": 1364
+      },
+      {
+       "x": "Home & Kitchen",
+       "value": 4704.613436,
+       "rows": 1135
+      },
+      {
+       "x": "Sports",
+       "value": 4217.923861,
+       "rows": 505
+      },
+      {
+       "x": "Fashion",
+       "value": 3308.347697,
+       "rows": 1433
+      },
+      {
+       "x": "Beauty",
+       "value": 1408.011543,
+       "rows": 875
+      },
+      {
+       "x": "Grocery",
+       "value": 902.054505,
+       "rows": 888
+      }
+     ],
+     "reference": {
+      "value": 6170.786645,
+      "label": "Overall"
+     },
+     "highlight": [
+      "Electronics"
+     ],
+     "horizontal": false
+    },
+    {
+     "type": "bar",
+     "title": "Return rate by product category",
+     "x": "x",
+     "y": "value",
+     "series": null,
+     "x_label": "Product category",
+     "y_label": "Returned",
+     "y_format": "rate",
+     "unit": null,
+     "data": [
+      {
+       "x": "Fashion",
+       "value": 0.090719,
+       "rows": 1433
+      },
+      {
+       "x": "Sports",
+       "value": 0.061386,
+       "rows": 505
+      },
+      {
+       "x": "Beauty",
+       "value": 0.057143,
+       "rows": 875
+      },
+      {
+       "x": "Electronics",
+       "value": 0.04912,
+       "rows": 1364
+      },
+      {
+       "x": "Home & Kitchen",
+       "value": 0.045815,
+       "rows": 1135
+      },
+      {
+       "x": "Grocery",
+       "value": 0.040541,
+       "rows": 888
+      }
+     ],
+     "reference": {
+      "value": 0.059032,
+      "label": "Overall"
+     },
+     "highlight": [
+      "Fashion"
+     ],
+     "horizontal": false
+    },
+    {
+     "type": "bar",
+     "title": "Return rate by city and sales channel",
+     "x": "x",
+     "y": "value",
+     "series": null,
+     "x_label": "City · Sales channel",
+     "y_label": "Returned",
+     "y_format": "rate",
+     "unit": null,
+     "data": [
+      {
+       "x": "Kolkata · Marketplace",
+       "value": 0.144068,
+       "rows": 118
+      },
+      {
+       "x": "Mumbai · Marketplace",
+       "value": 0.099678,
+       "rows": 311
+      },
+      {
+       "x": "Ahmedabad · Website",
+       "value": 0.082759,
+       "rows": 145
+      },
+      {
+       "x": "Hyderabad · Marketplace",
+       "value": 0.076923,
+       "rows": 169
+      },
+      {
+       "x": "Bengaluru · Marketplace",
+       "value": 0.07197,
+       "rows": 264
+      },
+      {
+       "x": "Delhi · Marketplace",
+       "value": 0.070922,
+       "rows": 282
+      },
+      {
+       "x": "Chennai · Marketplace",
+       "value": 0.065789,
+       "rows": 152
+      },
+      {
+       "x": "Chennai · Website",
+       "value": 0.064039,
+       "rows": 203
+      },
+      {
+       "x": "Delhi · Website",
+       "value": 0.063444,
+       "rows": 331
+      },
+      {
+       "x": "Pune · Mobile App",
+       "value": 0.063218,
+       "rows": 174
+      },
+      {
+       "x": "Hyderabad · Website",
+       "value": 0.063025,
+       "rows": 238
+      },
+      {
+       "x": "Pune · Marketplace",
+       "value": 0.05988,
+       "rows": 167
+      }
+     ],
+     "reference": {
+      "value": 0.059032,
+      "label": "Overall"
+     },
+     "highlight": [
+      "Kolkata · Marketplace"
+     ],
+     "horizontal": true
+    }
+   ]
+  },
+  "briefing": {
+   "headline": "63% of revenue comes from Electronics alone, so that category is both your biggest strength and biggest risk.",
+   "summary": "Your sales file covers January 2024 to December 2025 with 6,200 order lines and total revenue of ₹3.83 Cr. December 2025 revenue was up 18.5% on December 2024, while average order line value was down 7.3%.",
+   "sections": [
+    {
+     "finding_id": "f2",
+     "headline": "Electronics brings most of your revenue",
+     "story": "Electronics alone accounts for 63% of revenue across 6 product category groups. That is a strength when demand is strong, but a risk if this category slows down.",
+     "action": "Review your Electronics stock, supplier terms and margins this month to make sure this main category stays healthy."
+    },
+    {
+     "finding_id": "f3",
+     "headline": "Revenue fell sharply in March 2025",
+     "story": "Revenue dropped to ₹7.07 L in March 2025, 52% below its usual level of ₹14.69 L. The dip stood out clearly against the months either side of it.",
+     "action": "Look back at what was running in March 2025, such as stock gaps, promotions or channel issues, and write down the cause so you can plan for it next year."
+    },
+    {
+     "finding_id": "f4",
+     "headline": "More of your orders now carry a discount",
+     "story": "The share of order lines with a discount rose steadily from 19.1% in January 2024 to 45.1% in December 2025, a change of 25.9 pts. This is a steady climb over 24 months, not a one-off.",
+     "action": "Check your discount approvals and set a clear limit on how often discounts can be given, then track the discounted share each month."
+    },
+    {
+     "finding_id": "f5",
+     "headline": "Fashion sold through Marketplace is returned often",
+     "story": "Order lines in Fashion sold via Marketplace have a return rate of 17.4%, against 5.9% overall. This group of 367 order lines is about 3.0× the average, so it is the clearest place where returns are concentrated.",
+     "action": "Check product descriptions, sizing details and photos for Fashion items on Marketplace this month to reduce returns."
+    },
+    {
+     "finding_id": "f6",
+     "headline": "Electronics orders are worth far more per line",
+     "story": "Average order line value is ₹17,606 for Electronics, compared with ₹2,945 for everything else, against an overall average of ₹6,171. The gap is large and consistent across 1,364 Electronics order lines.",
+     "action": "Make sure Electronics is visible and well stocked on your main sales pages, and consider bundles that lift the value of smaller orders in other categories."
+    },
+    {
+     "finding_id": "f1",
+     "headline": "November peak was weaker in 2025",
+     "story": "November is your peak month every year. It ran 53% above a typical month in 2024 but only 26% above in 2025.",
+     "action": "Plan your stock and marketing for next November earlier, and find out what made the 2025 peak weaker than the one before."
+    }
+   ],
+   "generated_by": "ai"
+  },
+  "timings": {
+   "patterns": 0.487,
+   "drivers": 0.656,
+   "briefing": 5.766,
+   "total": 6.922
+  }
+ },
+ "suggestions": [
+  "What is the total revenue by city?",
+  "How has revenue changed month by month?",
+  "What is the average order line value for each product category?",
+  "Which payment method has the highest return rate?"
+ ],
+ "answers": [
+  {
+   "question": "Which city has the highest revenue?",
+   "answer": "Mumbai has the highest revenue, at ₹1.13 Cr from 1,164 order lines. The full table is below, and it lists 12 cities in total.",
+   "generated_by": "ai",
+   "interpretation": "Total revenue per city, highest first",
+   "sql": "SELECT \"City\" AS city, SUM(\"Revenue\") AS total_revenue, COUNT(*) AS row_count FROM data GROUP BY \"City\" ORDER BY total_revenue DESC LIMIT 20",
+   "table": {
+    "columns": [
+     {
+      "name": "city",
+      "label": "City",
+      "format": "text",
+      "unit": null
+     },
+     {
+      "name": "total_revenue",
+      "label": "Total revenue",
+      "format": "money",
+      "unit": "₹"
+     },
+     {
+      "name": "row_count",
+      "label": "Order lines",
+      "format": "count",
+      "unit": null
+     }
+    ],
+    "rows": [
+     [
+      "Mumbai",
+      "₹1.13 Cr",
+      "1,164"
+     ],
+     [
+      "Bengaluru",
+      "₹66.84 L",
+      "1,020"
+     ],
+     [
+      "Delhi",
+      "₹60.22 L",
+      "1,058"
+     ],
+     [
+      "Hyderabad",
+      "₹32.95 L",
+      "695"
+     ],
+     [
+      "Pune",
+      "₹30.18 L",
+      "615"
+     ],
+     [
+      "Chennai",
+      "₹29.04 L",
+      "623"
+     ],
+     [
+      "Kolkata",
+      "₹24.05 L",
+      "498"
+     ],
+     [
+      "Ahmedabad",
+      "₹19.42 L",
+      "437"
+     ],
+     [
+      "Bangalore",
+      "₹2.92 L",
+      "33"
+     ],
+     [
+      "Bombay",
+      "₹2.17 L",
+      "27"
+     ],
+     [
+      "New Delhi",
+      "₹1.32 L",
+      "24"
+     ],
+     [
+      "Unknown",
+      "₹30,048",
+      "6"
+     ]
+    ]
+   },
+   "chart": {
+    "type": "bar",
+    "title": "Total revenue per city, highest first",
+    "x": "x",
+    "y": "value",
+    "series": null,
+    "x_label": "City",
+    "y_label": "Total revenue",
+    "y_format": "money",
+    "unit": "₹",
+    "data": [
+     {
+      "x": "Mumbai",
+      "value": 11317959.599999994
+     },
+     {
+      "x": "Bengaluru",
+      "value": 6684455.949999995
+     },
+     {
+      "x": "Delhi",
+      "value": 6021812.84999999
+     },
+     {
+      "x": "Hyderabad",
+      "value": 3294543.9500000007
+     },
+     {
+      "x": "Pune",
+      "value": 3017679.6000000015
+     },
+     {
+      "x": "Chennai",
+      "value": 2904317.749999997
+     },
+     {
+      "x": "Kolkata",
+      "value": 2404925.25
+     },
+     {
+      "x": "Ahmedabad",
+      "value": 1942277.0000000005
+     },
+     {
+      "x": "Bangalore",
+      "value": 292272.9
+     },
+     {
+      "x": "Bombay",
+      "value": 217022.1
+     },
+     {
+      "x": "New Delhi",
+      "value": 131562.60000000003
+     },
+     {
+      "x": "Unknown",
+      "value": 30047.649999999998
+     }
+    ],
+    "reference": null,
+    "highlight": [],
+    "horizontal": true
+   },
+   "follow_ups": [
+    "Which city has the most order lines?",
+    "How does revenue change month by month in Mumbai?",
+    "Which products sell best in Bengaluru?"
+   ],
+   "seconds": 3.98
+  },
+  {
+   "question": "How has revenue changed month by month in 2025?",
+   "answer": "Monthly revenue in 2025 moved up and down through the year, starting at ₹15.16 L in Jan 2025, dipping to a low of ₹7.07 L in Mar 2025, and peaking at ₹21.37 L in Apr 2025 with another high of ₹22.64 L in Oct 2025. The full month-by-month table is below.",
+   "generated_by": "ai",
+   "interpretation": "Total revenue for each month of 2025, in date order, to show how it moved over the year",
+   "sql": "SELECT DATE_TRUNC('MONTH', \"Order Date\") AS month_start, SUM(\"Revenue\") AS monthly_revenue, COUNT(*) AS row_count FROM data WHERE \"Order Date\" >= CAST('2025-01-01' AS TIMESTAMP) AND \"Order Date\" < CAST('2026-01-01' AS TIMESTAMP) GROUP BY 1 ORDER BY 1 LIMIT 20",
+   "table": {
+    "columns": [
+     {
+      "name": "month_start",
+      "label": "Month",
+      "format": "date",
+      "unit": null
+     },
+     {
+      "name": "monthly_revenue",
+      "label": "Monthly revenue",
+      "format": "money",
+      "unit": "₹"
+     },
+     {
+      "name": "row_count",
+      "label": "Order lines",
+      "format": "count",
+      "unit": null
+     }
+    ],
+    "rows": [
+     [
+      "Jan 2025",
+      "₹15.16 L",
+      "229"
+     ],
+     [
+      "Feb 2025",
+      "₹14.63 L",
+      "235"
+     ],
+     [
+      "Mar 2025",
+      "₹7.07 L",
+      "129"
+     ],
+     [
+      "Apr 2025",
+      "₹21.37 L",
+      "292"
+     ],
+     [
+      "May 2025",
+      "₹14.76 L",
+      "259"
+     ],
+     [
+      "Jun 2025",
+      "₹13.84 L",
+      "256"
+     ],
+     [
+      "Jul 2025",
+      "₹16.21 L",
+      "271"
+     ],
+     [
+      "Aug 2025",
+      "₹18.17 L",
+      "300"
+     ],
+     [
+      "Sep 2025",
+      "₹15.68 L",
+      "266"
+     ],
+     [
+      "Oct 2025",
+      "₹22.64 L",
+      "344"
+     ],
+     [
+      "Nov 2025",
+      "₹20.05 L",
+      "344"
+     ],
+     [
+      "Dec 2025",
+      "₹16.34 L",
+      "284"
+     ]
+    ]
+   },
+   "chart": {
+    "type": "line",
+    "title": "Total revenue for each month of 2025, in date order, to show how it moved over the year",
+    "x": "x",
+    "y": "value",
+    "series": null,
+    "x_label": "Month",
+    "y_label": "Monthly revenue",
+    "y_format": "money",
+    "unit": "₹",
+    "data": [
+     {
+      "x": "Jan 2025",
+      "value": 1515569.4500000014
+     },
+     {
+      "x": "Feb 2025",
+      "value": 1462554.350000001
+     },
+     {
+      "x": "Mar 2025",
+      "value": 707409.9999999998
+     },
+     {
+      "x": "Apr 2025",
+      "value": 2137445.6999999997
+     },
+     {
+      "x": "May 2025",
+      "value": 1476146.4000000006
+     },
+     {
+      "x": "Jun 2025",
+      "value": 1384466.2000000007
+     },
+     {
+      "x": "Jul 2025",
+      "value": 1621371.550000001
+     },
+     {
+      "x": "Aug 2025",
+      "value": 1817062.7500000005
+     },
+     {
+      "x": "Sep 2025",
+      "value": 1567929.85
+     },
+     {
+      "x": "Oct 2025",
+      "value": 2264373.350000002
+     },
+     {
+      "x": "Nov 2025",
+      "value": 2005346.5
+     },
+     {
+      "x": "Dec 2025",
+      "value": 1634038.15
+     }
+    ],
+    "reference": null,
+    "highlight": [],
+    "horizontal": false
+   },
+   "follow_ups": [
+    "Why was revenue so low in March 2025?",
+    "Which products drove the October 2025 peak?",
+    "How does revenue compare between the first and second half of 2025?"
+   ],
+   "seconds": 4.17
+  },
+  {
+   "question": "What share of orders were returned in each category?",
+   "answer": "Fashion had the highest share of order lines returned at 9.1%, followed by Sports at 6.1%, while Grocery was lowest among these categories at 4.1%. The full table of all 6 categories is below.",
+   "generated_by": "ai",
+   "interpretation": "Share of order lines returned in each product category, highest first",
+   "sql": "SELECT \"Category\" AS category, AVG(CASE WHEN \"Returned\" = 'Yes' THEN 1.0 ELSE 0.0 END) AS return_rate, COUNT(*) AS row_count FROM data WHERE NOT \"Returned\" IS NULL GROUP BY \"Category\" ORDER BY return_rate DESC LIMIT 20",
+   "table": {
+    "columns": [
+     {
+      "name": "category",
+      "label": "Product category",
+      "format": "text",
+      "unit": null
+     },
+     {
+      "name": "return_rate",
+      "label": "Share of order lines returned",
+      "format": "rate",
+      "unit": null
+     },
+     {
+      "name": "row_count",
+      "label": "Number of order lines",
+      "format": "count",
+      "unit": null
+     }
+    ],
+    "rows": [
+     [
+      "Fashion",
+      "9.1%",
+      "1,433"
+     ],
+     [
+      "Sports",
+      "6.1%",
+      "505"
+     ],
+     [
+      "Beauty",
+      "5.7%",
+      "875"
+     ],
+     [
+      "Electronics",
+      "4.9%",
+      "1,364"
+     ],
+     [
+      "Home & Kitchen",
+      "4.6%",
+      "1,135"
+     ],
+     [
+      "Grocery",
+      "4.1%",
+      "888"
+     ]
+    ]
+   },
+   "chart": {
+    "type": "bar",
+    "title": "Share of order lines returned in each product category, highest first",
+    "x": "x",
+    "y": "value",
+    "series": null,
+    "x_label": "Product category",
+    "y_label": "Share of order lines returned",
+    "y_format": "rate",
+    "unit": null,
+    "data": [
+     {
+      "x": "Fashion",
+      "value": 0.09071877180739707
+     },
+     {
+      "x": "Sports",
+      "value": 0.061386138613861385
+     },
+     {
+      "x": "Beauty",
+      "value": 0.05714285714285714
+     },
+     {
+      "x": "Electronics",
+      "value": 0.04912023460410557
+     },
+     {
+      "x": "Home & Kitchen",
+      "value": 0.04581497797356828
+     },
+     {
+      "x": "Grocery",
+      "value": 0.04054054054054054
+     }
+    ],
+    "reference": null,
+    "highlight": [],
+    "horizontal": false
+   },
+   "follow_ups": [
+    "Which products in Fashion are returned the most?",
+    "How do return rates compare by month?",
+    "What are the main reasons customers return items?"
+   ],
+   "seconds": 3.77
+  }
+ ],
+ "usage": {
+  "model": "claude-haiku-5-5",
+  "calls": 9,
+  "input_tokens": 25344,
+  "output_tokens": 3903,
+  "cost_usd": 0.004486,
+  "failures": 0,
+  "avg_latency_ms": 2841
+ }
+}

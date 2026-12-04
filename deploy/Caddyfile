@@ -1,0 +1,32 @@
+# {$DOMAIN} comes from .env. Caddy gets and renews the HTTPS certificate on its own.
+{$DOMAIN} {
+	encode zstd gzip
+
+	# Uploads are capped at 20 MB by the backend; stop anything far larger at the door.
+	request_body {
+		max_size 25MB
+	}
+
+	# The API, including the progress stream (Caddy passes Server-Sent Events through unbuffered).
+	# X-Forwarded-For is set by Caddy itself, replacing whatever the client sent.
+	handle /api/* {
+		reverse_proxy backend:8000
+	}
+
+	handle {
+		reverse_proxy frontend:3000
+	}
+
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		X-Frame-Options "DENY"
+		-Server
+	}
+
+	log {
+		output stdout
+		format console
+	}
+}

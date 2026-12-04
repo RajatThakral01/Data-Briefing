@@ -1,29 +1,32 @@
+# Python
 venv/
 __pycache__/
 *.pyc
-.DS_Store
+.pytest_cache/
+.ruff_cache/
+
+# Secrets
+.env
+
+# Runtime data (sessions, audit log)
+backend/data/
+
+# Uploaded or local spreadsheets — except the generated demo samples
 *.csv
 *.xlsx
-.env
+!backend/samples/*.csv
 
 # Frontend
 frontend/node_modules/
 frontend/.next/
 frontend/out/
 frontend/build/
+frontend/tsconfig.tsbuildinfo
 
-# Backend
-backend/__pycache__/
-backend/*.pyc
-
-# Data & Logs
-*.db
-*.sqlite3
-chroma_db/
-uploads/
-/app/uploads/
-logs/
+# OS / logs
+.DS_Store
 *.log
-
-# Docker
-.docker/
+*.db
+frontend/test-results/
+frontend/playwright-report/
+backend/.e2e-data/

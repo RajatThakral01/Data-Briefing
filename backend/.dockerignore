@@ -1,6 +1,13 @@
-__pycache__/
-*.pyc
-*.pyo
+**/venv/
+**/node_modules/
+**/.next/
+**/__pycache__/
+**/*.pyc
+**/data/
 .env
-*.db
+.git/
+.DS_Store
+.e2e-data/
+tests/
 .pytest_cache/
+.ruff_cache/

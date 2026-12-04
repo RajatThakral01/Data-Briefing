@@ -5,3 +5,7 @@ node_modules/
 .env.production
 *.log
 .DS_Store
+test-results/
+playwright-report/
+e2e/
+tsconfig.tsbuildinfo
