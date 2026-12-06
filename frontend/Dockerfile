@@ -1,11 +1,11 @@
 # Stage 1: dependencies
-FROM node:20-alpine AS deps
+FROM node:22-alpine AS deps
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN --mount=type=cache,target=/root/.npm npm ci
 
 # Stage 2: build
-FROM node:20-alpine AS builder
+FROM node:22-alpine AS builder
 WORKDIR /app
 # NEXT_PUBLIC_* values are baked into the browser bundle at build time, so they are build arguments.
 # An empty API URL makes the browser call /api on the site's own origin (production, behind Caddy).
@@ -19,7 +19,7 @@ COPY . .
 RUN mkdir -p public && npm run build
 
 # Stage 3: runtime
-FROM node:20-alpine AS runner
+FROM node:22-alpine AS runner
 WORKDIR /app
 ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 PORT=3000 HOSTNAME=0.0.0.0
 RUN addgroup -S app && adduser -S app -G app

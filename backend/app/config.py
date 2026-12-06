@@ -41,6 +41,7 @@ def _bool(name: str, default: bool) -> bool:
 
 
 EFFORT_LEVELS = ("low", "medium", "high")
+DEFAULT_LIMITS_SALT = "data-briefing"
 
 
 def _effort(name: str, default: str) -> str:
@@ -76,7 +77,11 @@ class Settings:
     limit_questions_per_day: int = field(default_factory=lambda: _int("LIMIT_QUESTIONS_PER_DAY", 40))
     # Behind a reverse proxy the client address comes from X-Forwarded-For; trust it only there.
     trust_proxy: bool = field(default_factory=lambda: _bool("TRUST_PROXY", False))
-    limits_salt: str = field(default_factory=lambda: os.getenv("LIMITS_SALT", "data-briefing"))
+    # Visitors are counted by a salted hash of their address. Behind a proxy (a real deployment) the
+    # backend refuses to start with the public default.
+    limits_salt: str = field(default_factory=lambda: os.getenv("LIMITS_SALT") or DEFAULT_LIMITS_SALT)
+    # /docs and /openapi.json: on locally, off in a real deployment (TRUST_PROXY=true) unless asked for.
+    api_docs: bool = field(default_factory=lambda: _bool("API_DOCS", not _bool("TRUST_PROXY", False)))
 
     # Uploads
     max_upload_bytes: int = field(default_factory=lambda: _int("MAX_UPLOAD_MB", 20) * 1024 * 1024)

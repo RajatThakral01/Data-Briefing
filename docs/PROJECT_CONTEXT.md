@@ -200,8 +200,9 @@ One `.env` at the repository root (`.env.example` lists them). `0` switches a li
 | `LIMIT_FILES_PER_DAY` | `10` | per visitor |
 | `LIMIT_ANALYSES_PER_DAY` | `15` | per visitor; a finished report doesn't count again |
 | `LIMIT_QUESTIONS_PER_DAY` | `40` | per visitor |
-| `LIMITS_SALT` | `data-briefing` | salt for the visitor hash; set a random value in production |
-| `TRUST_PROXY` | `false` | read the visitor address from `X-Forwarded-For` (last entry); only behind Caddy |
+| `LIMITS_SALT` | `data-briefing` | salt for the visitor hash; required with `TRUST_PROXY=true` (the backend won't start on the default) |
+| `TRUST_PROXY` | `false` | read the visitor address from `X-Forwarded-For` (last entry); only behind a proxy (Caddy or a platform host) |
+| `API_DOCS` | on locally, off with `TRUST_PROXY=true` | serve `/docs`, `/redoc` and `/openapi.json` |
 | `ALLOWED_ORIGINS` | localhost:3000 | CORS (not needed in production: one origin) |
 | `MAX_UPLOAD_MB` / `MAX_ROWS` / `MAX_COLUMNS` | 20 / 200,000 / 150 | upload limits |
 | `SESSION_TTL_HOURS` | `24` | files and reports are deleted after this |
@@ -247,7 +248,10 @@ minimum keeps it coarse.
 - uvicorn runs with `--no-proxy-headers`; the app reads `X-Forwarded-For` itself, only when
   `TRUST_PROXY=true`, and takes the last entry (the one Caddy adds).
 - Read-change-save steps run under a per-session lock (`sessions.lock`).
-- Caddy adds HSTS, `nosniff`, `X-Frame-Options: DENY`, a referrer policy, and a 25 MB body limit.
+- The frontend sends its own security headers (`next.config.mjs`): a Content-Security-Policy (only this
+  site and the API; inline scripts and styles allowed for Next.js and ECharts; no plugins or framing),
+  HSTS, `nosniff`, `X-Frame-Options: DENY`, a referrer policy and a Permissions-Policy, so they also hold
+  on Vercel. In Docker, Caddy sets the same ones again and adds a 25 MB body limit.
 - `/report/*` and `/styleguide` are excluded from search engines.
 
 ---
@@ -303,7 +307,7 @@ cd backend && ./venv/bin/python -m scripts.eval_ask      # 120 questions graded 
 ./venv/bin/python -m scripts.eval_insights; ./venv/bin/python -m scripts.eval_profiles
 ```
 
-- **Tests:** 262 backend tests (fake Claude, no network), 3 Playwright tests (AI off), the load check
+- **Tests:** 267 backend tests (fake Claude, no network), 3 Playwright tests (AI off), the load check
   `scripts/check_limits.py` (limits exact under concurrency).
 - **Deploy:** one Linux VM with Docker, `docker compose -f docker-compose.prod.yml up -d --build`, step by
   step in `docs/deploy.md`.
@@ -370,4 +374,5 @@ cd backend && ./venv/bin/python -m scripts.eval_ask      # 120 questions graded 
   3 insights engine · 4 Ask AI · 5 design system · 6 frontend · 7 launch (limits, deploy, brand, docs) ·
   8 final check (security review, dead code, structure, this document, Next.js 16 upgrade) · 9 start page ·
   10 CI on Windows, macOS and Linux · 11 warning when unanswered fixes would change the numbers · 12 steadier "What's driving it"
-  (cross-validated, two models).
+  (cross-validated, two models) · 13 ready for Vercel (security headers and CSP, API docs off and a
+  required salt in production, Node 22).

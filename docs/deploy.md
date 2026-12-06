@@ -71,7 +71,7 @@ running server:
 
 ```bash
 cd backend
-AI_ENABLED=false LIMIT_FILES_PER_DAY=7 TRUST_PROXY=true DATA_DIR=/tmp/limits-check \
+AI_ENABLED=false LIMIT_FILES_PER_DAY=7 TRUST_PROXY=true LIMITS_SALT=check-limits DATA_DIR=/tmp/limits-check \
   ./venv/bin/python -m uvicorn app.main:app --port 8101 --workers 2 &
 ./venv/bin/python scripts/check_limits.py http://localhost:8101 7   # PASS: each visitor gets exactly 7
 ```
@@ -86,3 +86,41 @@ Deploy the two images as two services and skip Caddy:
 - **Frontend:** `frontend/Dockerfile` with the build arguments
   `NEXT_PUBLIC_API_URL=https://<backend domain>` and `NEXT_PUBLIC_SITE_URL=https://<frontend domain>`. These
   are baked in at build time, so changing them needs a rebuild.
+
+## Vercel (frontend) + a container host (backend)
+
+Vercel can host the frontend only. The backend keeps each upload on disk for 24 hours and runs analyses in
+the background, and its libraries (pandas, scikit-learn, DuckDB) are too big for a Vercel function. Put it on
+Render, Railway or Fly.io as above.
+
+1. **Backend first** (`backend/Dockerfile`, persistent disk at `/app/data`, one instance). Set:
+
+   ```bash
+   ANTHROPIC_API_KEY=...                      # a key used only by this deployment
+   TRUST_PROXY=true
+   LIMITS_SALT=<openssl rand -hex 16>         # required: the backend won't start without it
+   ALLOWED_ORIGINS=https://<your Vercel domain>
+   DAILY_SPEND_CAP_USD=2.00
+   ```
+
+   Don't copy your local `.env`: it may switch the daily limits off (`LIMIT_*_PER_DAY=0`). Leave those out
+   to get the defaults. `/docs` and `/openapi.json` are off behind a proxy (`API_DOCS=true` turns them on).
+   Check `https://<backend domain>/api/health`.
+
+2. **Frontend on Vercel:** import the repository, set **Root Directory** to `frontend`, Node.js 22 or newer,
+   and these environment variables (they are built into the page, so redeploy after changing them):
+
+   ```bash
+   NEXT_PUBLIC_API_URL=https://<backend domain>
+   NEXT_PUBLIC_SITE_URL=https://<your Vercel domain>
+   ```
+
+   Never put the API key or any other secret in Vercel: the frontend doesn't need one, and anything named
+   `NEXT_PUBLIC_*` is visible to every visitor.
+
+3. **Vercel settings:** turn on Deployment Protection for preview deployments (they are public by default).
+   Preview URLs are not in `ALLOWED_ORIGINS`, so they can't call the production API; that is intended.
+
+The frontend sends its own security headers (`next.config.mjs`: Content-Security-Policy, HSTS, nosniff,
+Referrer-Policy, X-Frame-Options, Permissions-Policy), so nothing is lost without Caddy. Check them with
+`curl -sI https://<your Vercel domain>`.

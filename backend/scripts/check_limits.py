@@ -2,7 +2,7 @@
 
 Start a server with AI off and small limits, e.g.:
 
-    AI_ENABLED=false LIMIT_FILES_PER_DAY=7 TRUST_PROXY=true DATA_DIR=/tmp/limits-check \\
+    AI_ENABLED=false LIMIT_FILES_PER_DAY=7 TRUST_PROXY=true LIMITS_SALT=check-limits DATA_DIR=/tmp/limits-check \\
         ./venv/bin/uvicorn app.main:app --port 8101
 
 then run ``python scripts/check_limits.py http://localhost:8101 7``. It fires

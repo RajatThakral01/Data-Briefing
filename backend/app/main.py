@@ -12,7 +12,7 @@ from fastapi import APIRouter, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.api import analysis, ask, cleaning, dashboard, datasets, profile, usage
-from app.config import settings
+from app.config import DEFAULT_LIMITS_SALT, settings
 from app.core import sessions
 from app.errors import install_error_handlers
 
@@ -43,8 +43,26 @@ async def lifespan(_: FastAPI) -> AsyncIterator[None]:
     stop.set()
 
 
+def check_production_settings() -> None:
+    """Stop a real deployment from starting with settings that are only safe on a laptop."""
+    if settings.trust_proxy and settings.limits_salt == DEFAULT_LIMITS_SALT:
+        raise RuntimeError(
+            "LIMITS_SALT is not set. Behind a proxy this is a real deployment: set LIMITS_SALT to a long "
+            "random string (e.g. openssl rand -hex 16) so visitor counts can't be linked to addresses."
+        )
+
+
 def create_app() -> FastAPI:
-    app = FastAPI(title="Data Briefing API", version="2.0.0", lifespan=lifespan)
+    check_production_settings()
+    docs = settings.api_docs
+    app = FastAPI(
+        title="Data Briefing API",
+        version="2.0.0",
+        lifespan=lifespan,
+        docs_url="/docs" if docs else None,
+        redoc_url="/redoc" if docs else None,
+        openapi_url="/openapi.json" if docs else None,
+    )
     app.add_middleware(
         CORSMiddleware,
         allow_origins=settings.allowed_origins,

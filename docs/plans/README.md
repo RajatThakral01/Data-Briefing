@@ -17,3 +17,4 @@ One plan per phase, written before the phase starts and closed with an outcome n
 | 10 | [CI on Windows, macOS and Linux](phase-10-cross-platform-ci.md) | Done (first run on next push) |
 | 11 | [Warn when unanswered fixes would change the numbers](phase-11-pending-fix-warning.md) | Done |
 | 12 | [Steadier "What's driving it"](phase-12-steadier-drivers.md) | Done |
+| 13 | [Ready for Vercel](phase-13-vercel-hardening.md) | Done |
