@@ -1,0 +1,29 @@
+# Render Blueprint: the backend on Render's free plan (the frontend goes on Vercel; see docs/deploy.md).
+# In Render: New > Blueprint > pick this repository. It asks for the two values marked sync: false.
+# Free plan: the service sleeps after 15 idle minutes (the first request then takes about a minute) and has
+# no lasting disk, so open reports are lost when it sleeps or redeploys. A paid plan with a disk at
+# /app/data removes both.
+services:
+  - type: web
+    name: data-briefing-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    healthCheckPath: /api/health
+    buildFilter:
+      paths:
+        - backend/**
+    envVars:
+      - key: PORT
+        value: "8000"
+      - key: ANTHROPIC_API_KEY
+        sync: false # enter it in Render; never commit it
+      - key: ALLOWED_ORIGINS
+        sync: false # https://<your Vercel domain>
+      - key: LIMITS_SALT
+        generateValue: true
+      - key: TRUST_PROXY
+        value: "true"
+      - key: DAILY_SPEND_CAP_USD
+        value: "2.00"
