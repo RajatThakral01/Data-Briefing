@@ -66,3 +66,45 @@ def test_cleanup_removes_an_old_abandoned_folder():
     os.utime(abandoned, (old, old))
     assert sessions.cleanup_expired() == 1
     assert not abandoned.exists()
+
+
+def test_cleanup_leaves_folders_it_did_not_make():
+    """Safety: only session folders (32 hex characters) are ever deleted, however old the others are."""
+    old = time.time() - sessions.ABANDONED_AFTER_SECONDS - 60
+    others = [sessions._root() / name for name in ("My Documents", "B" * 32, "c" * 31, "d" * 33)]
+    for folder in others:
+        folder.mkdir()
+        os.utime(folder, (old, old))
+    assert sessions.cleanup_expired() == 0
+    assert all(folder.exists() for folder in others)
+
+
+def test_save_retries_while_the_file_is_busy(monkeypatch):
+    """On Windows, replacing a file another thread is reading fails for a moment; the save waits it out."""
+    meta = sessions.create_session(_df(), filename="x.csv", source="upload")
+    real_replace = os.replace
+    failures = iter([True, True, False])
+
+    def flaky_replace(src, dst):
+        if next(failures):
+            raise PermissionError("Access is denied")
+        real_replace(src, dst)
+
+    monkeypatch.setattr(os, "replace", flaky_replace)
+    monkeypatch.setattr(time, "sleep", lambda _: None)
+    sessions.save_json(meta["session_id"], "status", {"state": "running"})
+    assert sessions.load_json(meta["session_id"], "status") == {"state": "running"}
+
+
+def test_save_gives_up_if_the_file_stays_busy(monkeypatch):
+    meta = sessions.create_session(_df(), filename="x.csv", source="upload")
+
+    def always_busy(src, dst):
+        raise PermissionError("Access is denied")
+
+    monkeypatch.setattr(os, "replace", always_busy)
+    monkeypatch.setattr(time, "sleep", lambda _: None)
+    with pytest.raises(PermissionError):
+        sessions.save_json(meta["session_id"], "status", {"state": "running"})
+    folder = settings.sessions_dir / meta["session_id"]
+    assert not list(folder.glob(".tmp-*"))  # the temporary file is cleaned up

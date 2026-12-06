@@ -74,6 +74,11 @@ def with_placeholders(text: str, finding: Finding) -> str:
 
 
 _REPEATED_NOUN_RE = re.compile(r"\b(\d[\d,.]*) ((?:[A-Za-z]+ ){0,2}[A-Za-z]+) \2\b")
+# The row count already carries its noun ("4,369 orders"); Claude sometimes adds a fuller one after it
+# ("{dataset.rows} wholesale orders"). Keep the fuller phrase: "4,369 wholesale orders".
+_NOUN_THEN_FULLER_NOUN_RE = re.compile(r"\b(\d[\d,.]*) ([A-Za-z]+) ((?:[A-Za-z]+ ){1,2})\2\b")
+# Or the plural, then the same word starting a fuller name: "810 employees employee records".
+_PLURAL_THEN_FULLER_NOUN_RE = re.compile(r"\b(\d[\d,.]*) ([A-Za-z]+)s (?=\2 [A-Za-z]+)")
 # Change facts already read "up 27.9%" / "down 7.3%"; Claude sometimes puts its own verb in front
 # ("are up {f1.change}", "fell {f2.change}"). Keep one word for the direction.
 _UP_VERBS = r"up|rose|grew|increased|climbed|jumped|gained|rising|growing|increasing"
@@ -85,6 +90,8 @@ _DOUBLE_DOWN_RE = re.compile(rf"\b({_DOWN_VERBS})( by)? down (?=[\d₹$€£])",
 def render(text: str, facts: dict[str, Fact]) -> str:
     out = numbers.render(text, PLACEHOLDER_RE, {k: f.display for k, f in facts.items()})
     out = _REPEATED_NOUN_RE.sub(r"\1 \2", out)  # "{f0.rows} order lines" -> not "order lines order lines"
+    out = _NOUN_THEN_FULLER_NOUN_RE.sub(r"\1 \3\2", out)  # not "4,369 orders wholesale orders"
+    out = _PLURAL_THEN_FULLER_NOUN_RE.sub(r"\1 ", out)  # not "810 employees employee records"
     out = _DOUBLE_UP_RE.sub(
         lambda m: f"{m.group(1)}{m.group(2) or ''} ", out
     )  # "are up up 5%" -> "are up 5%"

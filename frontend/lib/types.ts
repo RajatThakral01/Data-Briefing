@@ -138,6 +138,31 @@ export interface Analysis {
   dashboard: { kpis: ChartSpec[]; charts: ChartSpec[] };
   briefing: { headline: string; summary: string; sections: BriefingSection[]; generated_by: "ai" | "template" };
   timings: Record<string, number>;
+  /** What the unanswered questions in "What we fixed" would change. Absent: none open, or an older report. */
+  pending_fixes?: PendingFixes | null;
+}
+
+export interface PendingFix {
+  fix_id: string;
+  kind: string;
+  question: string;
+  /** "-24.7%" or "+1.2 pts"; null when it doesn't move the main number (a merge only regroups). */
+  change: string | null;
+  change_pct: number;
+  rows_change: number;
+}
+
+export interface PendingFixes {
+  metric: string;
+  now: string | null;
+  with_fixes: string | null;
+  change: string | null;
+  change_pct: number;
+  rows_now: number;
+  rows_with_fixes: number;
+  /** Moves the main number enough (≥ 1%) to warn on the headline. */
+  noticeable: boolean;
+  fixes: PendingFix[];
 }
 
 export interface ResultTable {

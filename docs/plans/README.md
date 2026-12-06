@@ -14,3 +14,6 @@ One plan per phase, written before the phase starts and closed with an outcome n
 | 7 | [Launch](phase-7-launch.md) | Done (Docker image build to check) |
 | 8 | [Final check](phase-8-final-check.md) | Done |
 | 9 | [Livelier start page](phase-9-landing.md) | Done |
+| 10 | [CI on Windows, macOS and Linux](phase-10-cross-platform-ci.md) | Done (first run on next push) |
+| 11 | [Warn when unanswered fixes would change the numbers](phase-11-pending-fix-warning.md) | Done |
+| 12 | [Steadier "What's driving it"](phase-12-steadier-drivers.md) | Done |

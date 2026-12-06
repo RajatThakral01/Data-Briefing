@@ -698,6 +698,11 @@ STAGES: list[tuple[FixKind, Detector, Applier]] = [
 _APPLIERS: dict[FixKind, Applier] = {kind: applier for kind, _, applier in STAGES}
 
 
+def apply_fix(df: pd.DataFrame, fix: Fix) -> pd.DataFrame:
+    """Apply one fix to a frame, whether or not it is switched on (to measure what it would change)."""
+    return _APPLIERS[fix.kind](df, fix)
+
+
 def build_plan(raw: pd.DataFrame, profile: DatasetProfile, *, session_id: str | None = None) -> CleaningPlan:
     singular, plural = row_nouns(profile)
     ctx = Context(profile=profile, session_id=session_id, singular=singular, plural=plural)

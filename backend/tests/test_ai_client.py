@@ -67,3 +67,22 @@ def test_ai_switched_off_falls_back_without_calling(monkeypatch, fake_claude):
     with pytest.raises(client.AIUnavailableError):
         client.generate_structured(step="t", prompt="hello", schema=Answer)
     assert fake_claude.calls == []
+
+
+def test_effort_comes_from_the_setting(fake_claude, monkeypatch):
+    from app.config import settings
+
+    monkeypatch.setattr(settings, "claude_effort", "medium")
+    fake_claude.queue(fake_response(parsed=Answer(value=1)))
+    client.generate_structured(step="test", prompt="hi", schema=Answer)
+    assert fake_claude.calls[0]["output_config"] == {"effort": "medium"}
+
+
+@pytest.mark.parametrize(
+    ("raw", "expected"), [("medium", "medium"), (" HIGH ", "high"), ("max", "low"), ("", "low")]
+)
+def test_effort_setting_accepts_only_known_levels(monkeypatch, raw, expected):
+    from app.config import _effort
+
+    monkeypatch.setenv("CLAUDE_EFFORT", raw)
+    assert _effort("CLAUDE_EFFORT", "low") == expected

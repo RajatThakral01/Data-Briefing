@@ -40,6 +40,14 @@ def _bool(name: str, default: bool) -> bool:
     return raw.strip().lower() not in ("0", "false", "no", "off")
 
 
+EFFORT_LEVELS = ("low", "medium", "high")
+
+
+def _effort(name: str, default: str) -> str:
+    raw = (os.getenv(name) or "").strip().lower()
+    return raw if raw in EFFORT_LEVELS else default
+
+
 def _list(name: str, default: list[str]) -> list[str]:
     raw = os.getenv(name)
     if not raw:
@@ -55,6 +63,8 @@ class Settings:
     claude_input_price_per_mtok: float = 0.10
     claude_output_price_per_mtok: float = 0.50
     claude_timeout_seconds: float = 90.0
+    # How hard the model thinks: low (fastest, cheapest), medium or high. Unknown values fall back to low.
+    claude_effort: str = field(default_factory=lambda: _effort("CLAUDE_EFFORT", "low"))
     # AI_ENABLED=false switches every AI step to its fallback (rules, templates) without a network call:
     # for tests of the full flow and as an emergency off switch.
     ai_enabled: bool = field(default_factory=lambda: _bool("AI_ENABLED", True))

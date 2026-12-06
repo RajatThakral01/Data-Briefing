@@ -13,6 +13,7 @@ from app.insights.briefing import write_briefing
 from app.insights.dashboard import build_dashboard
 from app.insights.drivers import analyse_drivers
 from app.insights.models import Analysis, Finding, Period
+from app.insights.pending import measure as measure_pending
 from app.insights.playbooks import build_setup
 from app.insights.ranking import number, rank
 from app.pipeline.cleaning import CleaningPlan
@@ -94,6 +95,11 @@ def run_analysis(
     briefing = write_briefing(setup, kpis, ranked, len(df), session_id=session_id)
     timings["briefing"] = round(time.perf_counter() - t, 3)
     tell("briefing", "Written by Claude" if briefing.generated_by == "ai" else "Plain template")
+    try:
+        pending = measure_pending(df, plan, setup.main)
+    except Exception:  # noqa: BLE001 - the warning is extra; never lose the report over it
+        logger.exception("Measuring the open fixes failed")
+        pending = None
     timings["total"] = round(time.perf_counter() - started, 3)
 
     period = None
@@ -114,4 +120,5 @@ def run_analysis(
         dashboard=dashboard,
         briefing=briefing,
         timings=timings,
+        pending_fixes=pending,
     )

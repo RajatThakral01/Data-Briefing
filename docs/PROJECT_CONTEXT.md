@@ -58,11 +58,13 @@ cleaned data             clean.parquet
 playbook (insights/playbooks.py): which metrics and checks fit this domain (sales, SaaS, marketing, HR…)
 detectors (insights/detectors.py): seasonality, period change, trend, anomalies, segment gaps,
    concentration, mix shift, risk groups → candidate findings with facts and a chart
-drivers (insights/drivers.py): gradient boosting + permutation importance, only if the model is good
-   enough (AUC ≥ 0.65 / R² threshold); reported as "linked to"
+drivers (insights/drivers.py): a regularised gradient boosting and a linear model, scored on the same
+   5 folds; the better one is kept only if its mean score on unseen data is good enough (AUC ≥ 0.65 /
+   R² ≥ 0.10); permutation importance on each fold's unseen part; reported as "linked to"
 ranking (insights/ranking.py): order by business impact, keep variety
 dashboard (insights/dashboard.py): KPI tiles + charts
 briefing (insights/briefing.py)                                   ← Claude call 3 (template fallback)
+open fixes (insights/pending.py): what the unanswered proposed fixes would do to the main number
    ▼
 analysis.json → the report page
 
@@ -123,7 +125,7 @@ fix decisions are carried over a column edit.
 ├── deploy/Caddyfile        reverse proxy for production (HTTPS, /api → backend, rest → frontend)
 ├── docker-compose.yml      local: backend :8000 + frontend :3000
 ├── docker-compose.prod.yml production: + Caddy on 80/443, TRUST_PROXY, one origin
-├── .github/workflows/ci.yml  backend lint+tests, frontend types+lint+build, e2e, Docker builds
+├── .github/workflows/ci.yml  backend lint+tests, frontend types+lint+build, e2e on Linux/Windows/macOS; Docker builds
 ├── start.sh                local dev: both servers with reload
 └── docs/                   this file, deploy.md, case-study.md, demo-video-script.md, plans/, images/
 ```
@@ -193,6 +195,7 @@ One `.env` at the repository root (`.env.example` lists them). `0` switches a li
 | --- | --- | --- |
 | `ANTHROPIC_API_KEY` | — | Claude key |
 | `AI_ENABLED` | `true` | `false`: no Claude calls; every AI step uses its fallback (tests, emergency switch) |
+| `CLAUDE_EFFORT` | `low` | how hard Haiku thinks: `low`, `medium` or `high`; higher is slower and costs more |
 | `DAILY_SPEND_CAP_USD` | `2.00` | over it, AI steps fall back until midnight UTC |
 | `LIMIT_FILES_PER_DAY` | `10` | per visitor |
 | `LIMIT_ANALYSES_PER_DAY` | `15` | per visitor; a finished report doesn't count again |
@@ -300,7 +303,7 @@ cd backend && ./venv/bin/python -m scripts.eval_ask      # 120 questions graded 
 ./venv/bin/python -m scripts.eval_insights; ./venv/bin/python -m scripts.eval_profiles
 ```
 
-- **Tests:** 245 backend tests (fake Claude, no network), 3 Playwright tests (AI off), the load check
+- **Tests:** 262 backend tests (fake Claude, no network), 3 Playwright tests (AI off), the load check
   `scripts/check_limits.py` (limits exact under concurrency).
 - **Deploy:** one Linux VM with Docker, `docker compose -f docker-compose.prod.yml up -d --build`, step by
   step in `docs/deploy.md`.
@@ -342,11 +345,14 @@ cd backend && ./venv/bin/python -m scripts.eval_ask      # 120 questions graded 
 
 ## 12. Known limits and open questions
 
-- **Proposed merges** stay off until accepted, so Ask AI answers show "Bombay" and "Mumbai" separately
-  if the user skips "What we fixed". Should high-confidence merges be on by default, or should the report
-  nudge people to answer the fix questions first? (Product decision.)
+- **Proposed fixes** (merges, leaving out extreme values, …) stay off until accepted, so a user who skips
+  "What we fixed" gets numbers without them; Ask AI answers show "Bombay" and "Mumbai" separately. Since
+  phase 11 the headline says so: when the open fixes would move the main number by 1% or more, a warning
+  above the KPI cards gives the number with and without them ("revenue would be ₹9.52 Cr instead of
+  ₹12.64 Cr") and links to the questions. Whether high-confidence fixes should be on by default is still a
+  product decision.
 - Pinned answers don't follow dashboard filters (labelled in the UI).
-- Retail sample has no reliable drivers (model score about 0.58), so that section shows its "no clear
+- Retail sample has no reliable drivers (cross-validated score about 0.58), so that section shows its "no clear
   drivers" note.
 - Verifier doesn't check numbers in words or the SQL interpretation line.
 - The spend cap is checked before each call with a 30 s cache, so it can be passed by a few cents under
@@ -362,4 +368,6 @@ cd backend && ./venv/bin/python -m scripts.eval_ask      # 120 questions graded 
 - **v1 (`v1-college`)**: college project, multi-tab data platform with several LLM providers.
 - **v2 phases** (`docs/plans/`): 0 clean slate · 1 Column Intelligence and privacy · 2 smart cleaning ·
   3 insights engine · 4 Ask AI · 5 design system · 6 frontend · 7 launch (limits, deploy, brand, docs) ·
-  8 final check (security review, dead code, structure, this document, Next.js 16 upgrade).
+  8 final check (security review, dead code, structure, this document, Next.js 16 upgrade) · 9 start page ·
+  10 CI on Windows, macOS and Linux · 11 warning when unanswered fixes would change the numbers · 12 steadier "What's driving it"
+  (cross-validated, two models).

@@ -4,6 +4,8 @@ import { defineConfig } from "@playwright/test";
 // fallback (rules profile, template briefing), so the run is free and repeatable.
 const API_PORT = 8100;
 const WEB_PORT = 3200;
+// The backend's virtual environment keeps its Python in a different place on Windows.
+const PYTHON = process.platform === "win32" ? "venv\\Scripts\\python.exe" : "./venv/bin/python";
 
 export default defineConfig({
   testDir: "./e2e",
@@ -15,7 +17,7 @@ export default defineConfig({
   use: { baseURL: `http://localhost:${WEB_PORT}`, trace: "retain-on-failure" },
   webServer: [
     {
-      command: `cd ../backend && ./venv/bin/python -m uvicorn app.main:app --port ${API_PORT}`,
+      command: `cd ../backend && ${PYTHON} -m uvicorn app.main:app --port ${API_PORT}`,
       url: `http://localhost:${API_PORT}/api/health`,
       reuseExistingServer: false,
       env: {

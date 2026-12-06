@@ -61,12 +61,25 @@ def _dir(session_id: str) -> Path:
     return _root() / session_id
 
 
+def _replace(tmp: str, path: Path, attempts: int = 40) -> None:
+    """``os.replace``, retried briefly: on Windows it fails with "Access is denied" while another
+    thread has the target open for reading (e.g. a progress poll reading the status file)."""
+    for attempt in range(attempts):
+        try:
+            os.replace(tmp, path)
+            return
+        except PermissionError:
+            if attempt == attempts - 1:
+                raise
+            time.sleep(0.025)
+
+
 def _atomic_write(path: Path, data: bytes) -> None:
     fd, tmp = tempfile.mkstemp(dir=path.parent, prefix=".tmp-")
     try:
         with os.fdopen(fd, "wb") as handle:
             handle.write(data)
-        os.replace(tmp, path)
+        _replace(tmp, path)
     except BaseException:
         Path(tmp).unlink(missing_ok=True)
         raise
@@ -165,7 +178,8 @@ def _abandoned(folder: Path) -> bool:
 def cleanup_expired() -> int:
     removed = 0
     for folder in _root().iterdir():
-        if not folder.is_dir():
+        # Only folders this module made: if DATA_DIR ever points somewhere shared, other folders are safe.
+        if not _ID_RE.match(folder.name) or folder.is_symlink() or not folder.is_dir():
             continue
         meta_path = folder / "meta.json"
         try:

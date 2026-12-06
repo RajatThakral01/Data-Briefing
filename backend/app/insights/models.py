@@ -112,6 +112,31 @@ class Dashboard(BaseModel):
     charts: list[ChartSpec]
 
 
+class PendingFix(BaseModel):
+    """One unanswered cleaning question and what it alone would do to the main number."""
+
+    fix_id: str
+    kind: str
+    question: str
+    change: str | None = None  # "-24.7%" or "+1.2 pts"; None when it doesn't move the number
+    change_pct: float = 0.0  # size of the change in percent, for ordering
+    rows_change: int = 0  # rows it would remove (negative) or add
+
+
+class PendingFixes(BaseModel):
+    """What the open questions in "What we fixed" would change, all together and one by one."""
+
+    metric: str
+    now: str | None
+    with_fixes: str | None
+    change: str | None = None
+    change_pct: float = 0.0
+    rows_now: int
+    rows_with_fixes: int
+    noticeable: bool  # moves the main number enough to warn on the headline
+    fixes: list[PendingFix]
+
+
 class Analysis(BaseModel):
     title: str
     domain: str
@@ -122,3 +147,4 @@ class Analysis(BaseModel):
     dashboard: Dashboard
     briefing: Briefing
     timings: dict[str, float] = Field(default_factory=dict)
+    pending_fixes: PendingFixes | None = None  # None: no open questions (or a report saved before this)

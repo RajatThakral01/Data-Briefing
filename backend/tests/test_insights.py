@@ -352,3 +352,25 @@ def test_cost_per_label_reads_naturally():
     assert _per_noun("Conversions") == "conversion"
     assert _per_noun("Signups") == "signup"
     assert _per_noun("Sales made") == "conversion"  # not "Cost per sales made"
+
+
+def test_render_drops_a_noun_repeated_after_the_row_count():
+    """Found with real Claude: the row count already reads "4,369 orders", and Claude wrote
+    "{f0.rows} wholesale orders", giving "4,369 orders wholesale orders"."""
+    facts = {"f0.rows": Fact(id="f0.rows", display="4,369 orders")}
+    assert b.render("This file covers {f0.rows} wholesale orders.", facts) == (
+        "This file covers 4,369 wholesale orders."
+    )
+    assert b.render("It holds {f0.rows} orders.", facts) == "It holds 4,369 orders."
+    assert b.render("Across {f0.rows} from 2024.", facts) == "Across 4,369 orders from 2024."
+    # Different nouns are left alone.
+    assert b.render("{f0.rows} came from repeat customers.", facts) == (
+        "4,369 orders came from repeat customers."
+    )
+    # Found with real Claude on an HR file: "810 employees employee records".
+    people = {"f0.rows": Fact(id="f0.rows", display="810 employees")}
+    assert b.render("Across {f0.rows} employee records, most stayed.", people) == (
+        "Across 810 employee records, most stayed."
+    )
+    assert b.render("Across {f0.rows} in five teams.", people) == "Across 810 employees in five teams."
+    assert b.render("Of {f0.rows} employees, most stayed.", people) == "Of 810 employees, most stayed."

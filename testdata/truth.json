@@ -1,0 +1,78 @@
+{
+  "wholesale_orders": {
+    "rows_clean": 4373,
+    "total_revenue": 94925237.6,
+    "revenue_by_year": {
+      "2024": 44442583.6,
+      "2025": 50482654.0
+    },
+    "revenue_by_region": {
+      "East": 14508234.45,
+      "North": 23252491.25,
+      "South": 28164003.65,
+      "West": 29000508.25
+    },
+    "revenue_by_category": {
+      "Apparel": 9549503.1,
+      "Beauty": 5487732.8,
+      "Electronics": 61171705.1,
+      "Grocery": 2325585.4,
+      "Home & Kitchen": 16390711.2
+    },
+    "north_h2_change_pct": -49.0,
+    "return_rate_by_payment_pct": {
+      "Card": 2.5,
+      "Cash on Delivery": 14.5,
+      "Net Banking": 2.5,
+      "UPI": 4.4
+    },
+    "orders_by_month_peak": 12,
+    "electronics_share_2024_pct": 60.5,
+    "electronics_share_2025_pct": 67.9,
+    "distinct_customers": 173,
+    "non_cancelled_revenue": 91249288.55,
+    "rows_messy": 4408,
+    "planted": [
+      "35 exact duplicate rows",
+      "4 rows with Units = 9999",
+      "mixed date formats",
+      "\u20b9 prices with thousands separators",
+      "city spelling variants (Bangalore, Bombay, ...)",
+      "6% blank Discount %",
+      "December peak",
+      "North down in H2 2025",
+      "Electronics share growing",
+      "returns ~4x higher with Cash on Delivery"
+    ]
+  },
+  "employee_records": {
+    "rows": 810,
+    "attrition_pct": 12.2,
+    "attrition_by_overtime_pct": {
+      "No": 5.3,
+      "Yes": 27.7
+    },
+    "attrition_by_department_pct": {
+      "Customer Support": 14.3,
+      "Engineering": 8.5,
+      "Finance": 7.7,
+      "Legal": 25.0,
+      "Operations": 11.2,
+      "Sales": 17.4
+    },
+    "avg_satisfaction": 3.36,
+    "median_salary_by_department": {
+      "Customer Support": 500500.0,
+      "Engineering": 1676500.0,
+      "Finance": 1155000.0,
+      "Legal": 2257500.0,
+      "Operations": 764000.0,
+      "Sales": 900000.0
+    },
+    "legal_headcount": 8,
+    "planted": [
+      "attrition linked to overtime, low satisfaction, years since promotion",
+      "Legal has 8 people: its salary figures must never be shown"
+    ]
+  }
+}

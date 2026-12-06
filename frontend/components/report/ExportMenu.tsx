@@ -28,8 +28,15 @@ export function ExportMenu({ actions }: { actions: ReportActions }) {
 
   return (
     <div ref={ref} className="relative">
-      <Button variant="ghost" size="sm" aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen((v) => !v)}>
-        <Download aria-hidden className="size-4" /> Export
+      <Button
+        variant="ghost"
+        size="sm"
+        aria-label="Export"
+        aria-haspopup="menu"
+        aria-expanded={open}
+        onClick={() => setOpen((v) => !v)}
+      >
+        <Download aria-hidden className="size-4" /> <span className="hidden sm:inline">Export</span>
       </Button>
       {open && (
         <div role="menu" className="absolute right-0 top-10 z-40 w-72 animate-fade-in rounded-card border border-line bg-card p-1.5 shadow-panel">

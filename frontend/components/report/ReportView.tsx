@@ -13,6 +13,7 @@ import { AskPanel } from "./AskPanel";
 import { ColumnEditor } from "./ColumnEditor";
 import { DashboardSection } from "./DashboardSection";
 import { ExportMenu } from "./ExportMenu";
+import { PendingFixNotice } from "./PendingFixNotice";
 
 const NAV = [
   ["headline", "Headline"],
@@ -149,12 +150,16 @@ export function ReportView({ data, actions }: { data: ReportData; actions: Repor
   return (
     <div className="min-h-screen">
       <HeaderSlot name="crumbs">
-        <span aria-hidden className="text-ink-3">
+        {/* Phones have no room for the file name next to the menu and buttons, so it starts at sm. min-w keeps
+            the start of a long name visible ("wholesale_or…") instead of shrinking it to nothing. */}
+        <span aria-hidden className="hidden text-ink-3 sm:inline">
           /
         </span>
-        <FileSpreadsheet aria-hidden className="size-4 shrink-0 text-ink-3" />
-        <span className="truncate font-medium">{dataset.filename}</span>
-        <span className="hidden whitespace-nowrap text-ink-3 sm:inline">· {plural(a.row_count, "row")}</span>
+        <FileSpreadsheet aria-hidden className="hidden size-4 shrink-0 text-ink-3 sm:block" />
+        <span className="hidden min-w-16 truncate font-medium sm:block" title={dataset.filename}>
+          {dataset.filename}
+        </span>
+        <span className="hidden whitespace-nowrap text-ink-3 md:inline">· {plural(a.row_count, "row")}</span>
       </HeaderSlot>
       <HeaderSlot name="actions">
         <label className="sr-only" htmlFor="jump">
@@ -230,6 +235,7 @@ export function ReportView({ data, actions }: { data: ReportData; actions: Repor
                 Our AI writer wasn’t available, so this briefing was written straight from the numbers. Everything else works as usual.
               </p>
             )}
+            <PendingFixNotice pending={a.pending_fixes} fixes={cleaning.fixes} />
             <div className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
               {a.dashboard.kpis.map((k, i) => (
                 <KpiCard key={k.title} spec={k} main={i === 0} />

@@ -14,7 +14,8 @@ export function Logo() {
   return (
     <span className="inline-flex items-center gap-2 text-sm font-semibold tracking-[-0.01em] text-ink">
       <LogoMark />
-      {BRAND.name}
+      {/* On phones the header is short of room: the mark alone (the home link keeps its label). */}
+      <span className="hidden sm:inline">{BRAND.name}</span>
     </span>
   );
 }

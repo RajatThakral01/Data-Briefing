@@ -1,0 +1,8 @@
+# Text files are stored and checked out with LF line endings on every platform, so a Windows checkout
+# formats, parses and compares exactly like Linux and macOS. Git detects binary files (images, fonts) itself.
+* text=auto eol=lf
+
+*.png binary
+*.woff binary
+*.xlsx binary
+*.xls binary

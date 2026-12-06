@@ -1,22 +1,30 @@
-"""What drives the main outcome: a gradient-boosting model plus permutation importance.
+"""What drives the main outcome: two candidate models, cross-validated, plus permutation importance.
 
-Only run for yes/no outcomes and averages (totals are driven by volume). The
-model is only trusted when it clearly beats guessing, and every driver is
-explained with group values computed by code, never with model internals.
-Private numeric columns (e.g. salary) may be used, but are only ever shown as
-bands of at least ten rows.
+Only run for yes/no outcomes and averages (totals are driven by volume). A regularised gradient
+boosting and a linear model are scored on the same five folds; the better one is kept, and only when its
+mean score on unseen data clearly beats guessing. One random split was too noisy on everyday-sized files
+(hundreds of rows): it hid real links. Importance is measured on each fold's unseen part. Every driver is
+explained with group values computed by code, never with model internals. Private numeric columns (e.g.
+salary) may be used, but are only ever shown as bands of at least ten rows.
 """
 
 from __future__ import annotations
 
 import logging
+from dataclasses import dataclass
+from typing import Any
 
 import numpy as np
 import pandas as pd
+from sklearn.compose import ColumnTransformer
 from sklearn.ensemble import HistGradientBoostingClassifier, HistGradientBoostingRegressor
+from sklearn.impute import SimpleImputer
 from sklearn.inspection import permutation_importance
+from sklearn.linear_model import LogisticRegression, Ridge
 from sklearn.metrics import r2_score, roc_auc_score
-from sklearn.model_selection import train_test_split
+from sklearn.model_selection import KFold, StratifiedKFold
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
 from app.insights import charts
 from app.insights.detectors import P_VALUE, Facts, impact, p_two_proportions
@@ -26,13 +34,93 @@ from app.insights.playbooks import Setup, base_metric
 
 logger = logging.getLogger(__name__)
 
-MAX_ROWS = 50_000
+MAX_ROWS = 20_000  # into the model; five folds of two models stay within a few seconds
 MAX_CATEGORIES = 15
 MIN_ROWS = 200
 MIN_AUC = 0.65
 MIN_R2 = 0.10
 MIN_IMPORTANCE = 0.05
+FOLDS = 5
+REPEATS = 3  # permutation repeats per fold
 SEED = 7
+
+
+def _boosting(X: pd.DataFrame, classify: bool) -> Any:
+    """Shallow trees and larger leaves: picks up curves and interactions without memorising small files."""
+    params = {
+        "max_iter": 200,
+        "learning_rate": 0.05,
+        "max_depth": 3,
+        "min_samples_leaf": 20,
+        "l2_regularization": 1.0,
+        "categorical_features": "from_dtype",
+        "random_state": SEED,
+    }
+    return HistGradientBoostingClassifier(**params) if classify else HistGradientBoostingRegressor(**params)
+
+
+def _linear(X: pd.DataFrame, classify: bool) -> Any:
+    """Straight-line effects: holds up on small files where trees overfit."""
+    categories = [c for c in X.columns if isinstance(X[c].dtype, pd.CategoricalDtype)]
+    numbers = [c for c in X.columns if c not in categories]
+    prepare = ColumnTransformer(
+        [
+            ("categories", OneHotEncoder(handle_unknown="ignore"), categories),
+            ("numbers", make_pipeline(SimpleImputer(strategy="median"), StandardScaler()), numbers),
+        ]
+    )
+    model = LogisticRegression(max_iter=2000) if classify else Ridge(alpha=1.0)
+    return make_pipeline(prepare, model)
+
+
+CANDIDATES = {"boosting": _boosting, "linear": _linear}
+
+
+@dataclass
+class _Fit:
+    name: str
+    score: float  # mean over the folds, on data each fold's model had not seen
+    importances: pd.DataFrame  # one row per fold, one column per feature
+
+
+def _score(model: Any, X: pd.DataFrame, y: pd.Series, classify: bool) -> float:
+    if classify:
+        return float(roc_auc_score(y, model.predict_proba(X)[:, 1]))
+    return float(r2_score(y, model.predict(X)))
+
+
+def _cross_validate(X: pd.DataFrame, y: pd.Series, classify: bool) -> _Fit | None:
+    """Score every candidate on the same folds; return the best, with its held-out importances."""
+    splitter = (
+        StratifiedKFold(FOLDS, shuffle=True, random_state=SEED)
+        if classify
+        else KFold(FOLDS, shuffle=True, random_state=SEED)
+    )
+    folds = list(splitter.split(X, y))
+    best: _Fit | None = None
+    for name, make in CANDIDATES.items():
+        scores, importances = [], []
+        try:
+            for train, test in folds:
+                model = make(X, classify).fit(X.iloc[train], y.iloc[train])
+                scores.append(_score(model, X.iloc[test], y.iloc[test], classify))
+                result = permutation_importance(
+                    model,
+                    X.iloc[test],
+                    y.iloc[test],
+                    n_repeats=REPEATS,
+                    random_state=SEED,
+                    scoring="roc_auc" if classify else "r2",
+                )
+                importances.append(result.importances_mean)
+        except Exception:  # noqa: BLE001 - one candidate failing must not stop the other
+            logger.warning("Driver model %s failed", name, exc_info=True)
+            continue
+        fit = _Fit(name, float(np.mean(scores)), pd.DataFrame(importances, columns=X.columns))
+        logger.info("Driver model %s: %.3f", name, fit.score)
+        if best is None or fit.score > best.score:
+            best = fit
+    return best
 
 
 def _target(setup: Setup) -> Metric | None:
@@ -171,37 +259,19 @@ def analyse_drivers(df: pd.DataFrame, setup: Setup) -> tuple[DriverAnalysis | No
     _drop_leaks(X, y, features)
     if X.shape[1] == 0:
         return None, []
-    X_train, X_test, y_train, y_test = train_test_split(
-        X, y, test_size=0.3, random_state=SEED, stratify=y if classify else None
-    )
-    params = {"max_iter": 200, "learning_rate": 0.08, "max_leaf_nodes": 15, "random_state": SEED}
-    model = (
-        HistGradientBoostingClassifier(categorical_features="from_dtype", **params)
-        if classify
-        else HistGradientBoostingRegressor(categorical_features="from_dtype", **params)
-    )
-    model.fit(X_train, y_train)
-    if classify:
-        score = float(roc_auc_score(y_test, model.predict_proba(X_test)[:, 1]))
-        good = score >= MIN_AUC
-    else:
-        score = float(r2_score(y_test, model.predict(X_test)))
-        good = score >= MIN_R2
-    if not good:
-        logger.info("Driver model not reliable enough (score %.3f)", score)
+    X, y = X.reset_index(drop=True), y.reset_index(drop=True)
+    fit = _cross_validate(X, y, classify)
+    if fit is None:
+        return None, []
+    score = fit.score
+    if score < (MIN_AUC if classify else MIN_R2):
+        logger.info("Driver model not reliable enough (best: %s, score %.3f)", fit.name, score)
         return None, []
 
-    result = permutation_importance(
-        model,
-        X_test,
-        y_test,
-        n_repeats=5,
-        random_state=SEED,
-        scoring="roc_auc" if classify else "r2",
-    )
-    # Keep only importances clearly above the noise between repeats.
-    solid = result.importances_mean - 2 * result.importances_std
-    raw = pd.Series(np.where(solid > 0, result.importances_mean, 0.0), index=X.columns)
+    # Keep only importances clearly above zero across the folds (mean minus two standard errors).
+    mean = fit.importances.mean()
+    error = fit.importances.std(ddof=1) / np.sqrt(len(fit.importances))
+    raw = pd.Series(np.where(mean - 2 * error > 0, mean, 0.0), index=X.columns)
     if raw.sum() <= 0:
         return None, []
     share = (raw / raw.sum()).sort_values(ascending=False)
@@ -276,6 +346,6 @@ def analyse_drivers(df: pd.DataFrame, setup: Setup) -> tuple[DriverAnalysis | No
             "x",
             dimension_label=top.label,
         ),
-        evidence={"score": analysis.model_score, "score_name": analysis.score_name},
+        evidence={"score": analysis.model_score, "score_name": analysis.score_name, "model": fit.name},
     )
     return analysis, [finding]

@@ -4,8 +4,10 @@ import json
 import time
 
 from app.api import analysis as analysis_api
+from app.core import sessions
 from app.core.files import load_table
 from app.core.samples import SAMPLES, read_sample_bytes
+from app.pipeline import artefacts
 from app.pipeline.cleaning import AIMergeSuggestions
 from tests.conftest import fake_response
 from tests.test_column_intelligence import understanding_from_rules
@@ -109,3 +111,20 @@ def test_failure_is_reported_plainly(api, fake_claude, monkeypatch):
 
 def test_unknown_session(api):
     assert api.post("/api/datasets/" + "0" * 32 + "/analysis").status_code == 404
+
+
+def test_status_waits_for_the_run_to_mark_it_done(api):
+    """Between saving the result and writing "done", the status must not lose its step details."""
+    sid = api.post("/api/datasets/samples/saas_churn").json()["session_id"]
+    details = {"profile": "12 columns"}
+    analysis_api._running.add(sid)
+    try:
+        analysis_api._write_status(sid, "running", "briefing", details=details)
+        sessions.save_json(sid, artefacts.ANALYSIS, {"saved": True})
+        assert analysis_api.read_status(sid)["state"] == "running"
+        analysis_api._write_status(sid, "done", details=details)
+    finally:
+        analysis_api._running.discard(sid)
+    done = analysis_api.read_status(sid)
+    assert done["state"] == "done"
+    assert {s["name"]: s["detail"] for s in done["steps"]}["profile"] == "12 columns"

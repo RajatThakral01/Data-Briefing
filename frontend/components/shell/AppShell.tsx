@@ -66,7 +66,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         Skip to content
       </a>
       <header ref={header} className="sticky top-0 z-30 border-b border-line bg-page/95 backdrop-blur print:static print:border-0">
-        <div className="mx-auto flex h-14 max-w-[1400px] items-center justify-between gap-4 px-6">
+        <div className="mx-auto flex h-14 max-w-[1400px] items-center justify-between gap-3 px-4 sm:gap-4 sm:px-6">
           <div className="flex min-w-0 items-center gap-2 text-sm">
             <Link href="/" className="shrink-0 rounded-control hover:opacity-80" aria-label={`${BRAND.name}: home`}>
               <Logo />
@@ -75,8 +75,8 @@ export function AppShell({ children }: { children: ReactNode }) {
           </div>
           <div className="flex shrink-0 items-center gap-1 print:hidden">
             <div ref={attachActions} className="flex items-center gap-1" />
-            <Button variant="ghost" size="sm" onClick={() => setSettingsOpen(true)}>
-              <Settings aria-hidden className="size-4" /> Settings
+            <Button variant="ghost" size="sm" aria-label="Settings" onClick={() => setSettingsOpen(true)}>
+              <Settings aria-hidden className="size-4" /> <span className="hidden sm:inline">Settings</span>
             </Button>
           </div>
         </div>

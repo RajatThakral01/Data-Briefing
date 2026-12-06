@@ -30,3 +30,6 @@ frontend/tsconfig.tsbuildinfo
 frontend/test-results/
 frontend/playwright-report/
 backend/.e2e-data/
+
+# Local preview config (machine-specific paths)
+.claude/launch.json

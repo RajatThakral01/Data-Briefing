@@ -87,7 +87,11 @@ def read_status(session_id: str) -> dict:
     status = sessions.load_json(session_id, STATUS)
     has_result = sessions.load_json(session_id, artefacts.ANALYSIS) is not None
     if has_result:
-        return status if status and status["state"] == "done" else _write_status(session_id, "done")
+        if status and status["state"] == "done":
+            return status
+        if status and session_id in _running:
+            return status  # saved a moment ago: the run is about to mark it done, with its step details
+        return _write_status(session_id, "done")
     if status is None or status["state"] == "done":  # never run, or invalidated since
         return {"state": "idle", "step": None, "steps": [], "error": None}
     if status["state"] == "running" and session_id not in _running:

@@ -149,10 +149,11 @@ def generate_structured(
     system: str | None = None,
     session_id: str | None = None,
     max_tokens: int = DEFAULT_MAX_TOKENS,
-    effort: str = "low",
+    effort: str | None = None,
 ) -> T:
-    """Ask Claude for output matching ``schema``; returns a validated instance."""
-    kwargs = _request(prompt, system, max_tokens, effort)
+    """Ask Claude for output matching ``schema``; returns a validated instance.
+    ``effort`` defaults to the CLAUDE_EFFORT setting."""
+    kwargs = _request(prompt, system, max_tokens, effort or settings.claude_effort)
 
     def extract(response: Any) -> T:
         parsed = response.parsed_output

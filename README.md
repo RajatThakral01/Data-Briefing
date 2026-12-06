@@ -64,7 +64,7 @@ Measured on the four sample datasets (retail sales, SaaS churn, marketing campai
 | Claude cost per full report (Haiku 5.5) | about **$0.003–0.005** |
 | Numbers in AI text that trace to computed values | **100%** (enforced by the verifier) |
 | Personal values sent to Claude | **0** |
-| Backend tests / end-to-end browser tests | **245** / **3** (full flow, expired report, rejected file) |
+| Backend tests / end-to-end browser tests | **262** / **3** (full flow, expired report, rejected file) |
 
 ## Architecture
 
@@ -122,7 +122,7 @@ Or with Docker: `docker compose up --build`.
 ## Test
 
 ```bash
-cd backend && ./venv/bin/python -m ruff check . && ./venv/bin/python -m pytest   # 245 tests, no network
+cd backend && ./venv/bin/python -m ruff check . && ./venv/bin/python -m pytest   # 262 tests, no network
 cd frontend && npx tsc --noEmit && npm run lint && npm run e2e     # browser tests, AI switched off
 cd backend && ./venv/bin/python scripts/eval_ask.py                 # Ask AI eval with real Claude (about $0.09)
 ```
